@@ -21,13 +21,15 @@ function ensureSchema(db) {
   ready ??= (async () => {
     await db.prepare(`CREATE TABLE IF NOT EXISTS leads (
       id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, email TEXT NOT NULL, organization TEXT NOT NULL,
-      org_type TEXT, interest TEXT, message TEXT, ip TEXT, user_agent TEXT, created_at TEXT NOT NULL)`).run();
+      org_type TEXT, interest TEXT, country TEXT, message TEXT, ip TEXT, user_agent TEXT, created_at TEXT NOT NULL)`).run();
+    const cols = (await db.prepare("PRAGMA table_info(leads)").all()).results.map(c => c.name);
+    if (!cols.includes("country")) await db.prepare("ALTER TABLE leads ADD COLUMN country TEXT").run();
     await db.prepare("CREATE INDEX IF NOT EXISTS leads_ip_time ON leads (ip, created_at)").run();
   })().catch(e => { ready = undefined; throw e; });
   return ready;
 }
 
-const fromRow = r => ({ id: r.id, name: r.name, email: r.email, organization: r.organization, orgType: r.org_type, interest: r.interest, message: r.message, createdAt: r.created_at });
+const fromRow = r => ({ id: r.id, name: r.name, email: r.email, organization: r.organization, orgType: r.org_type, interest: r.interest, country: r.country, message: r.message, createdAt: r.created_at });
 
 async function handleContact(request, env, ctx) {
   if (request.method !== "POST") return json({ ok: false, error: "Use POST." }, 405);
@@ -54,8 +56,8 @@ async function handleContact(request, env, ctx) {
   lead.userAgent = (request.headers.get("user-agent") || "").slice(0, 300);
   lead.createdAt = new Date().toISOString();
   const row = await db.prepare(
-    "INSERT INTO leads (name, email, organization, org_type, interest, message, ip, user_agent, created_at) VALUES (?,?,?,?,?,?,?,?,?) RETURNING id"
-  ).bind(lead.name, lead.email, lead.organization, lead.orgType, lead.interest, lead.message, lead.ip, lead.userAgent, lead.createdAt).first();
+    "INSERT INTO leads (name, email, organization, org_type, interest, country, message, ip, user_agent, created_at) VALUES (?,?,?,?,?,?,?,?,?,?) RETURNING id"
+  ).bind(lead.name, lead.email, lead.organization, lead.orgType, lead.interest, lead.country, lead.message, lead.ip, lead.userAgent, lead.createdAt).first();
   lead.id = row.id;
 
   // Send the email after responding, so the visitor isn't kept waiting.

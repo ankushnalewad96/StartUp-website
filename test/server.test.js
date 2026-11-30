@@ -24,7 +24,7 @@ const procs = [];
 const A = 4801, B = 4802;
 const auth = "Basic " + Buffer.from("admin:s3cret").toString("base64");
 const post = (port, body, ip = "1.1.1.1") => fetch(`http://localhost:${port}/api/contact`, { method: "POST", headers: { "Content-Type": "application/json", "X-Forwarded-For": ip }, body: JSON.stringify(body) });
-const good = { name: "Asha Rao", email: "asha@cityhospital.org", organization: "City Hospital", orgType: "Diagnostic lab", interest: "Clinical AI", message: "Need ambient documentation pilot <script>x</script>" };
+const good = { name: "Asha Rao", email: "asha@cityhospital.org", organization: "City Hospital", orgType: "Diagnostic lab", interest: "Clinical AI", country: "United Arab Emirates", message: "Need ambient documentation pilot <script>x</script>" };
 
 before(async () => {
   mock = http.createServer((req, res) => {
@@ -79,6 +79,7 @@ test("stores a valid lead in SQLite and emails it", async () => {
   assert.equal(emails[0].auth, "Bearer re_test");
   assert.equal(emails[0].body.reply_to, "asha@cityhospital.org");
   assert.ok(!emails[0].body.html.includes("<script>"), "email html is escaped");
+  assert.match(emails[0].body.subject, /United Arab Emirates/);
 });
 
 test("honeypot submissions are silently dropped", async () => {
@@ -101,6 +102,8 @@ test("admin requires password, lists leads and exports CSV", async () => {
   const csv = await (await fetch(`http://localhost:${A}/admin/leads.csv`, { headers: { Authorization: auth } })).text();
   assert.match(csv.split("\r\n")[0], /^id,createdAt,name/);
   assert.match(csv, /asha@cityhospital.org/);
+  assert.match(csv.split("\r\n")[0], /country/);
+  assert.match(csv, /United Arab Emirates/);
 });
 
 test("stores leads in Supabase when configured", async () => {
@@ -108,6 +111,22 @@ test("stores leads in Supabase when configured", async () => {
   assert.equal(r.status, 201);
   assert.equal(supaRows.length, 1);
   assert.equal(supaRows[0].org_type, "Diagnostic lab");
+  assert.equal(supaRows[0].country, "United Arab Emirates");
   const page = await (await fetch(`http://localhost:${B}/admin`, { headers: { Authorization: auth } })).text();
   assert.match(page, /City Hospital/);
+});
+
+test("upgrades an older SQLite database that has no country column", async () => {
+  const { DatabaseSync } = await import("node:sqlite");
+  const file = path.join(tmp, "old.db");
+  const db = new DatabaseSync(file);
+  db.exec(`CREATE TABLE leads (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, email TEXT NOT NULL, organization TEXT NOT NULL,
+    org_type TEXT, interest TEXT, message TEXT, ip TEXT, user_agent TEXT, created_at TEXT NOT NULL)`);
+  db.close();
+  const p = await startServer(4803, { DB_PATH: file, ADMIN_PASSWORD: "s3cret", SUPABASE_URL: "", SUPABASE_SERVICE_KEY: "", RESEND_API_KEY: "" });
+  procs.push(p);
+  const r = await post(4803, good, "7.7.7.7");
+  assert.equal(r.status, 201);
+  const csv = await (await fetch("http://localhost:4803/admin/leads.csv", { headers: { Authorization: auth } })).text();
+  assert.match(csv, /United Arab Emirates/);
 });

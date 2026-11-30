@@ -6,11 +6,15 @@ create table if not exists public.leads (
   organization text not null,
   org_type     text,
   interest     text,
+  country      text,
   message      text,
   ip           text,
   user_agent   text,
   created_at   timestamptz not null default now()
 );
+
+-- Upgrading an existing table: adds the country column if it is missing.
+alter table public.leads add column if not exists country text;
 
 create index if not exists leads_created_at_idx on public.leads (created_at desc);
 

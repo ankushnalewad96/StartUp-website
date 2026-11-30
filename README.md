@@ -121,7 +121,7 @@ Or the Cloudflare version locally: `npm install` then `npm run cf:dev`.
 
 ## Company details on the site
 
-Name, phones (+91 91721 58105, +91 70200 12392), office (Erandwane, Pune) and figures (founded 2026, 15 team members, 10 projects delivered) are set in `public/index.html`. Search the file for a value to change it.
+Name, phones (+91 91721 58105, +91 70200 12392), working hours (9:00–19:00 India time, shown in each visitor's time zone), office (Erandwane, Pune) and figures (founded 2026, 15 team members, 10 projects delivered) are set in `public/index.html`. Search the file for a value to change it.
 
 - **WhatsApp:** the button opens a chat with +91 91721 58105. Change `wa.me/919172158105` if WhatsApp is on the other number.
 - **Pictures:** all illustrations are drawn in code (the `ART` object in `public/index.html`), so they load instantly. To add real photos, put them in `public/` and reference them with `<img src="/photo.jpg">`.

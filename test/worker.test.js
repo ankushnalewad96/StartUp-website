@@ -27,7 +27,7 @@ const emails = [];
 let mock, env, waits = [];
 const ctx = { waitUntil: p => waits.push(p) };
 const auth = "Basic " + btoa("admin:s3cret");
-const good = { name: "Asha Rao", email: "asha@cityhospital.org", organization: "City Hospital", orgType: "Payer", interest: "Clinical AI", message: "Pilot <script>x</script>" };
+const good = { name: "Asha Rao", email: "asha@cityhospital.org", organization: "City Hospital", orgType: "Payer", interest: "Clinical AI", country: "United Kingdom", message: "Pilot <script>x</script>" };
 
 const call = (path, init = {}, ip = "9.9.9.9") => {
   const headers = new Headers(init.headers || {});
@@ -100,10 +100,24 @@ test("admin auth, page and CSV", async () => {
   assert.ok(!page.includes("<script>x"));
   const csv = await (await call("/admin/leads.csv", { headers: { Authorization: auth } })).text();
   assert.match(csv, /asha@cityhospital.org/);
+  assert.match(csv, /United Kingdom/);
 });
 
 test("admin disabled without password", async () => {
   const saved = env.ADMIN_PASSWORD; delete env.ADMIN_PASSWORD;
   assert.equal((await call("/admin")).status, 503);
   env.ADMIN_PASSWORD = saved;
+});
+
+test("upgrades an older D1 table that has no country column", async () => {
+  const old = fakeD1();
+  await old.prepare(`CREATE TABLE leads (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, email TEXT NOT NULL, organization TEXT NOT NULL,
+    org_type TEXT, interest TEXT, message TEXT, ip TEXT, user_agent TEXT, created_at TEXT NOT NULL)`).run();
+  const mod = await import("../worker/index.js?fresh=" + Date.now());
+  const e2 = { ...env, DB: old, RESEND_API_KEY: "" };
+  const headers = new Headers({ "Content-Type": "application/json", "cf-connecting-ip": "8.0.0.8" });
+  const r = await mod.default.fetch(new Request("https://nalewad.com/api/contact", { method: "POST", headers, body: JSON.stringify(good) }), e2, ctx);
+  assert.equal(r.status, 201);
+  const row = await old.prepare("SELECT country FROM leads").first();
+  assert.equal(row.country, "United Kingdom");
 });
