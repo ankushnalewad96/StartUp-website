@@ -19,7 +19,7 @@ const MIME = {
   ".js": "text/javascript; charset=utf-8", ".json": "application/json",
   ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg",
   ".ico": "image/x-icon", ".webp": "image/webp", ".txt": "text/plain; charset=utf-8",
-  ".xml": "application/xml",
+  ".xml": "application/xml", ".webmanifest": "application/manifest+json",
 };
 
 const SECURITY_HEADERS = {

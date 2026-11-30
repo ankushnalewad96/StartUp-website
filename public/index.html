@@ -2,7 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b5d63">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-180.png">
 <title>Clinova Health Systems</title>
 <meta name="description" content="Healthcare software, clinical AI, data platforms and HIPAA-ready data center infrastructure for hospitals, labs, payers and life sciences.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -35,7 +39,7 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
 /* nav */
 header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
-nav{display:flex;align-items:center;gap:28px;padding:12px max(5vw,16px);max-width:1340px;margin:0 auto}
+nav{display:flex;align-items:center;gap:28px;padding:12px max(5vw,16px,env(safe-area-inset-right)) 12px max(5vw,16px,env(safe-area-inset-left));max-width:1340px;margin:0 auto}
 .logo{display:flex;align-items:center;gap:10px;font:700 19px "Libre Caslon Text",serif;text-decoration:none}
 .links{display:flex;gap:24px;margin-left:auto;font-size:15px}
 .links a{text-decoration:none;color:var(--mut);padding:10px 0}.links a:hover{color:var(--ink)}
@@ -113,16 +117,48 @@ footer a{display:block;text-decoration:none;padding:4px 0}footer a:hover{color:#
 .led{animation:blink 2.4s infinite}
 @keyframes blink{50%{opacity:.35}}
 @media(prefers-reduced-motion:reduce){.pulse{animation:none;stroke-dashoffset:0}.led{animation:none}html{scroll-behavior:auto}}
-@media(max-width:960px){.hero-g,.panel,.calc,.contact{grid-template-columns:minmax(0,1fr)}.arch{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}footer .wrap{grid-template-columns:1fr 1fr}.fig{min-height:320px}}
-@media(max-width:760px){.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--rule);padding:8px max(5vw,16px)}.links.open{display:flex}.links a{padding:12px 0}#menu{display:inline-flex;margin-left:auto}nav>.btn.pri{display:none}}
-@media(max-width:600px){.strip,.two{grid-template-columns:1fr 1fr}.arch,.steps,footer .wrap{grid-template-columns:1fr}.two{grid-template-columns:1fr}.fig{min-height:260px}}
+/* touch & small-screen comfort */
+.logo{min-height:44px}
+input[type=range]{height:44px;cursor:pointer}
+.contact-l a{display:inline-block;padding:10px 0;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
+#menu svg{margin-right:8px}
+.mcta{display:none}
+@media(hover:none){.btn:hover{filter:none}}
+@media(max-width:960px){.hero-g,.panel,.calc,.contact{grid-template-columns:minmax(0,1fr)}.hero-g{gap:32px}.arch{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}footer .wrap{grid-template-columns:1fr 1fr}.fig{min-height:0;aspect-ratio:600/420;max-width:640px;width:100%;margin:0 auto}
+  .tabs{flex-wrap:wrap;gap:8px;border:0;overflow:visible}
+  .tabs button{border:1px solid var(--rule);border-radius:40px;min-height:44px;padding:0 16px}
+  .tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}}
+@media(max-width:760px){
+  .links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--rule);padding:8px max(5vw,16px) 16px;box-shadow:0 12px 24px -12px #0003}
+  .links.open{display:flex}.links a{padding:14px 0;font-size:17px;color:var(--ink);border-bottom:1px solid var(--rule)}.links a:last-child{border:0}
+  #menu{display:inline-flex;margin-left:auto}nav>.btn.pri{display:none}
+  .panel{padding-top:28px;gap:28px}
+  .mcta{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;box-shadow:0 8px 24px #0004;transition:transform .25s,opacity .25s}
+  .mcta.hide{transform:translateY(140%);opacity:0;pointer-events:none}
+  footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  footer a{padding:9px 0}
+}
+@media(max-width:600px){
+  .band{padding-top:44px;padding-bottom:44px}.hero{padding-bottom:0}
+  .lede{font-size:17px}
+  .ctas .btn,#cf button[type=submit],.spec .btn{width:100%}
+  .fig text{font-size:24px}
+  .strip{margin-top:28px}.strip div{padding:16px 12px 18px 0}
+  .arch,.steps,footer .wrap,.two{grid-template-columns:minmax(0,1fr)}
+  .steps{gap:24px}
+  .spec{padding:22px}.spec dl{grid-template-columns:minmax(0,1fr)}.spec dd{margin-bottom:8px}
+  .result{padding:24px}
+  .sectors span{font-size:14px;padding:9px 14px}
+  footer .wrap{gap:24px}
+}
+@media(max-width:360px){h1{font-size:31px}h2{font-size:27px}.strip{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <header><nav aria-label="Main">
   <a class="logo" href="#top"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="6" fill="#0b5d63"/><path d="M4 15h5l2-5 3 10 3-8 2 3h5" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Clinova</a>
   <div class="links" id="links"><a href="#solutions">Solutions</a><a href="#platform">Platform</a><a href="#approach">Approach</a><a href="#roi">ROI</a><a href="#faq">FAQ</a></div>
-  <button class="btn" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+  <button class="btn" id="menu" aria-expanded="false" aria-controls="links"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 1h16M1 7h16M1 13h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Menu</button>
   <a class="btn pri" href="#contact">Book a consultation</a>
 </nav></header>
 
@@ -227,8 +263,10 @@ footer a{display:block;text-decoration:none;padding:4px 0}footer a:hover{color:#
     <div>
       <h2>Talk to a healthcare solutions architect</h2>
       <p class="lede" style="margin-top:16px">Tell us where you are today. We reply within one business day with a short plan for a no-cost discovery session.</p>
-      <p style="margin-top:28px"><b>Email</b><br>solutions@clinova.health</p>
-      <p><b>Phone</b><br>+1 (415) 555-0142</p>
+      <div class="contact-l">
+      <p style="margin-top:28px"><b>Email</b><br><a href="mailto:solutions@clinova.health">solutions@clinova.health</a></p>
+      <p><b>Phone</b><br><a href="tel:+14155550142">+1 (415) 555-0142</a></p>
+      </div>
     </div>
     <form id="cf" novalidate>
       <div class="two">
@@ -248,6 +286,8 @@ footer a{display:block;text-decoration:none;padding:4px 0}footer a:hover{color:#
   </div>
 </section>
 </main>
+
+<a class="btn pri mcta hide" id="mcta" href="#contact">Book a consultation</a>
 
 <footer class="band">
   <div class="wrap">
@@ -299,7 +339,17 @@ function calc(){
 
 const menu=$("#menu"),links=$("#links");
 menu.addEventListener("click",()=>{const o=links.classList.toggle("open");menu.setAttribute("aria-expanded",o)});
-links.addEventListener("click",e=>{if(e.target.tagName=="A"){links.classList.remove("open");menu.setAttribute("aria-expanded",false)}});
+const closeMenu=()=>{links.classList.remove("open");menu.setAttribute("aria-expanded",false)};
+links.addEventListener("click",e=>{if(e.target.tagName=="A")closeMenu()});
+document.addEventListener("keydown",e=>{if(e.key=="Escape"&&links.classList.contains("open")){closeMenu();menu.focus()}});
+document.addEventListener("click",e=>{if(links.classList.contains("open")&&!e.target.closest("nav"))closeMenu()});
+
+// Phone: floating "Book a consultation" bar, hidden while the hero buttons or the contact form are on screen.
+const mcta=$("#mcta"),seen=new Set();
+if("IntersectionObserver"in window){
+ const io=new IntersectionObserver(es=>{es.forEach(x=>x.isIntersecting?seen.add(x.target):seen.delete(x.target));mcta.classList.toggle("hide",seen.size>0)});
+ [document.querySelector(".ctas"),$("#contact")].forEach(el=>io.observe(el));
+}
 
 $("#cf").addEventListener("submit",e=>{
  e.preventDefault();let ok=true;
@@ -316,6 +366,7 @@ $("#cf").addEventListener("submit",e=>{
   .then(({r,d})=>{
    if(r.ok&&d.ok){box.className="";box.textContent=`Thank you, ${body.name.trim()}. Your request was received. A solutions architect will reply to ${body.email.trim()} within one business day.`;form.reset();}
    else if(d.errors){const map={name:"n",email:"e",organization:"o"};for(const k in d.errors){const id=map[k];if(id){$("#"+id+"-e").textContent=d.errors[k];$("#"+id).setAttribute("aria-invalid",true)}}box.className="bad";box.textContent="Please fix the highlighted fields and send again.";}
+   else if(r.status==404&&!("ok" in d)){box.className="bad";box.textContent="This preview isn't connected to the server, so nothing was sent. The form works on the live site.";}
    else{box.className="bad";box.textContent=(d.error||"We couldn't send your request.")+" You can also email solutions@clinova.health.";}
   })
   .catch(()=>{box.className="bad";box.textContent="We couldn't reach the server. Check your connection and try again, or email solutions@clinova.health.";})
