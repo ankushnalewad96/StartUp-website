@@ -1,4 +1,6 @@
-# nalewad.com — healthcare technology website + backend
+# AK AI Software Technologies — nalewad.com
+
+Website and backend for **AK AI Software Technologies**, Erandwane, Pune: healthcare software, clinical AI, data platforms, cloud and data center solutions.
 
 A premium healthcare-technology website (software, clinical AI, data platform, data center & cloud, security) with a backend that stores consultation requests, emails you about each one, and gives you a password-protected admin page.
 
@@ -117,6 +119,10 @@ Or the Cloudflare version locally: `npm install` then `npm run cf:dev`.
 
 `render.yaml` deploys the Node.js version to Render's free plan, with Supabase (`supabase/schema.sql`) for storage. It works, but Render's free plan sleeps after 15 minutes without visitors, so Cloudflare is recommended.
 
-## Before launch — make it yours
+## Company details on the site
 
-The brand name **Clinova**, the email `solutions@clinova.health`, the phone number and the product claims are placeholder content. Replace them in `public/index.html` with your real company name, contacts, and only the certifications and figures your company can back up.
+Name, phones (+91 91721 58105, +91 70200 12392), office (Erandwane, Pune) and figures (founded 2026, 15 team members, 10 projects delivered) are set in `public/index.html`. Search the file for a value to change it.
+
+- **WhatsApp:** the button opens a chat with +91 91721 58105. Change `wa.me/919172158105` if WhatsApp is on the other number.
+- **Pictures:** all illustrations are drawn in code (the `ART` object in `public/index.html`), so they load instantly. To add real photos, put them in `public/` and reference them with `<img src="/photo.jpg">`.
+- **Claims:** service descriptions mention standards such as HL7, FHIR, ABDM, DPDP Act, HIPAA and ISO 27001. Keep only the ones your team actually works with.

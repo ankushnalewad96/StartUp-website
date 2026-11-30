@@ -7,7 +7,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
-const tmp = mkdtempSync(path.join(tmpdir(), "clinova-"));
+const tmp = mkdtempSync(path.join(tmpdir(), "akai-"));
 const emails = [], supaRows = [];
 let mock, mockPort;
 
@@ -40,7 +40,7 @@ before(async () => {
   }).listen(0);
   await new Promise(r => mock.on("listening", r));
   mockPort = mock.address().port;
-  procs.push(await startServer(A, { DB_PATH: path.join(tmp, "t.db"), ADMIN_PASSWORD: "s3cret", RESEND_API_KEY: "re_test", NOTIFY_EMAIL: "sales@clinova.test", RESEND_API_URL: `http://localhost:${mockPort}/emails`, SUPABASE_URL: "", SUPABASE_SERVICE_KEY: "" }));
+  procs.push(await startServer(A, { DB_PATH: path.join(tmp, "t.db"), ADMIN_PASSWORD: "s3cret", RESEND_API_KEY: "re_test", NOTIFY_EMAIL: "sales@akai.test", RESEND_API_URL: `http://localhost:${mockPort}/emails`, SUPABASE_URL: "", SUPABASE_SERVICE_KEY: "" }));
   procs.push(await startServer(B, { ADMIN_PASSWORD: "s3cret", SUPABASE_URL: `http://localhost:${mockPort}/`, SUPABASE_SERVICE_KEY: "svc", RESEND_API_KEY: "" }));
 });
 after(() => { procs.forEach(p => p.kill()); mock.close(); rmSync(tmp, { recursive: true, force: true }); });
@@ -50,7 +50,7 @@ test("serves the homepage with security headers", async () => {
   assert.equal(r.status, 200);
   assert.match(r.headers.get("content-type"), /text\/html/);
   assert.ok(r.headers.get("content-security-policy"));
-  assert.match(await r.text(), /Clinova/);
+  assert.match(await r.text(), /AK AI Software Technologies/);
 });
 
 test("blocks path traversal and 404s unknown files", async () => {

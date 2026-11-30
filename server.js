@@ -1,4 +1,4 @@
-// Clinova website server: serves the frontend from /public and handles the contact API.
+// AK AI Software Technologies website server: serves the frontend from /public and handles the contact API.
 // Zero npm dependencies — runs on Node.js 22.13+ built-ins only.
 import http from "node:http";
 import { readFile, stat } from "node:fs/promises";
@@ -122,7 +122,7 @@ const server = http.createServer(async (req, res) => {
     if (pathname === "/admin" || pathname === "/admin/leads.csv") {
       const auth = checkAuth(req.headers.authorization, process.env);
       if (auth === "disabled") return send(res, 503, "Admin is disabled. Set ADMIN_PASSWORD to enable it.", { "Content-Type": "text/plain; charset=utf-8" });
-      if (!auth) return send(res, 401, "Sign in required", { "WWW-Authenticate": 'Basic realm="Clinova admin", charset="UTF-8"', "Content-Type": "text/plain; charset=utf-8" });
+      if (!auth) return send(res, 401, "Sign in required", { "WWW-Authenticate": 'Basic realm="AK AI admin", charset="UTF-8"', "Content-Type": "text/plain; charset=utf-8" });
       const leads = await store.list(500);
       if (pathname.endsWith(".csv"))
         return send(res, 200, leadsCsv(leads), { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": 'attachment; filename="leads.csv"', "Cache-Control": "no-store" });
@@ -137,6 +137,6 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, () => console.log(`Clinova running on http://localhost:${PORT} (store: ${store.kind})`));
+server.listen(PORT, () => console.log(`AK AI website running on http://localhost:${PORT} (store: ${store.kind})`));
 
 for (const sig of ["SIGTERM", "SIGINT"]) process.on(sig, () => server.close(() => process.exit(0)));

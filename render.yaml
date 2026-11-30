@@ -2,7 +2,7 @@
 # In Render: New + > Blueprint > pick this repo. Fill in the secret values when prompted.
 services:
   - type: web
-    name: clinova-website
+    name: akai-website
     runtime: node
     plan: free
     region: singapore
