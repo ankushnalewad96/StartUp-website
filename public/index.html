@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clinova Health Systems</title>
+<meta name="description" content="Healthcare software, clinical AI, data platforms and HIPAA-ready data center infrastructure for hospitals, labs, payers and life sciences.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clinical, exact — a hospital's chief of medicine talking to its CIO.
+   IDEA: the page behaves like a bedside monitor wired into a server rack: vital signs become data.
+   PICTURE: an ECG trace running across the hero and terminating in a live rack of glowing nodes.
+   COLOUR and TYPE: white ground, ink #14161a, deep teal #0b5d63 fields, pulse red #e5484d as the single accent; Libre Caslon Text + Inter.
+   LAYOUT: full-bleed teal hero, ruled figure column, tabbed solution explorer, ROI calculator, contact in one calm column. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e8eeee);--mut:light-dark(#4b5560,#9fb0b2);
+--teal:#0b5d63;--teal2:light-dark(#e7f1f1,#12262a);--rule:light-dark(#dde3e4,#22343a);--red:#e5484d;--card:light-dark(#fff,#111c1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,56px)}h2{font-size:clamp(30px,3.6vw,44px)}h3{font-size:21px;line-height:1.25}
+p{margin:0 0 1em;max-width:66ch}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+.lede{font-size:18px;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:6px;font:600 15px Inter,sans-serif;text-decoration:none;border:1.5px solid currentColor;cursor:pointer;background:none;color:inherit}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{filter:brightness(1.08)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+/* nav */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+nav{display:flex;align-items:center;gap:28px;padding:12px max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font:700 19px "Libre Caslon Text",serif;text-decoration:none}
+.links{display:flex;gap:24px;margin-left:auto;font-size:15px}
+.links a{text-decoration:none;color:var(--mut);padding:10px 0}.links a:hover{color:var(--ink)}
+#menu{display:none}
+/* hero */
+.hero{background:var(--teal);color:#f2f7f7;padding-bottom:0}
+.hero-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:center}
+.hero .lede{color:#cfe2e2}
+.hero .btn:not(.pri){color:#fff}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.fig{position:relative;min-height:400px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #ffffff2e;margin-top:56px}
+.strip div{padding:22px 20px 26px 0;font-size:15px;color:#cfe2e2}
+.strip b{display:block;font:400 22px "Libre Caslon Text",serif;color:#fff;margin-bottom:2px}
+/* solutions */
+.tabs{display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--rule);margin:36px 0 0}
+.tabs button{flex:none;min-height:48px;padding:0 18px;border:0;background:none;font:500 15px Inter,sans-serif;color:var(--mut);cursor:pointer;border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--red)}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;padding-top:40px}
+.panel ul{list-style:none;padding:0;margin:0}
+.panel li{padding:14px 0;border-top:1px solid var(--rule)}
+.panel li b{display:block;font-weight:600}
+.panel li span{color:var(--mut);font-size:15px}
+.spec{background:var(--teal2);border-radius:10px;padding:28px}
+.spec dl{display:grid;grid-template-columns:auto 1fr;gap:10px 20px;margin:20px 0 0;font-size:15px}
+.spec dt{color:var(--mut)}.spec dd{margin:0;font-weight:500}
+/* architecture */
+.alt{background:var(--teal2)}
+.arch{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin-top:40px;background:var(--rule);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.arch div{background:var(--card);padding:22px}
+.arch small{display:block;color:var(--red);font-weight:600;font-size:13px;margin-bottom:8px}
+.arch p{font-size:15px;color:var(--mut);margin:8px 0 0}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:40px;counter-reset:s}
+.steps div{border-top:2px solid var(--ink);padding-top:16px;counter-increment:s}
+.steps div::before{content:"Step " counter(s);display:block;font-size:13px;color:var(--mut);margin-bottom:6px}
+.steps p{font-size:15px;color:var(--mut);margin-top:8px}
+/* sectors */
+.sectors{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.sectors span{padding:10px 16px;border:1px solid var(--rule);border-radius:40px;font-size:15px}
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:40px;align-items:start}
+label{display:block;font-weight:500;margin:0 0 6px}
+.field{margin-bottom:22px}
+.field output{float:right;font-variant-numeric:tabular-nums;color:var(--mut)}
+input[type=range]{width:100%;accent-color:var(--red);height:32px}
+input:not([type=range]),select,textarea{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border:1px solid var(--rule);border-radius:6px;background:var(--card);color:var(--ink);min-height:46px}
+.result{background:var(--teal);color:#fff;border-radius:10px;padding:32px}
+.result .big{font:400 clamp(40px,6vw,64px)/1 "Libre Caslon Text",serif;margin:8px 0 18px;white-space:nowrap}
+.bars div{margin:12px 0 0;font-size:14px}
+.bars i{display:block;height:8px;border-radius:4px;background:#ffffff33;margin-top:6px;overflow:hidden}
+.bars i::after{content:"";display:block;height:100%;width:var(--w);background:#fff;transition:width .4s}
+.note{font-size:13px;color:var(--mut)}
+/* faq */
+details{border-top:1px solid var(--rule);padding:4px 0}
+details:last-child{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;padding:16px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font-size:22px;line-height:1;color:var(--red)}
+details[open] summary::after{content:"–"}
+details p{color:var(--mut)}
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.err{color:var(--red);font-size:13px;min-height:18px;display:block;margin-top:4px}
+#ok{display:none;background:var(--teal2);border-left:4px solid var(--teal);padding:18px 20px;border-radius:6px;margin-top:16px}
+#ok.bad{border-left-color:var(--red)}
+.btn:disabled{opacity:.6;cursor:wait}
+#cf{position:relative}
+footer{background:#14161a;color:#b8c3c5;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
+footer h4{color:#fff;font:600 14px Inter,sans-serif;margin:0 0 12px}
+footer a{display:block;text-decoration:none;padding:4px 0}footer a:hover{color:#fff}
+.pulse{stroke-dasharray:1400;stroke-dashoffset:1400;animation:trace 3.2s cubic-bezier(.6,0,.3,1) .3s forwards}
+@keyframes trace{to{stroke-dashoffset:0}}
+.led{animation:blink 2.4s infinite}
+@keyframes blink{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none;stroke-dashoffset:0}.led{animation:none}html{scroll-behavior:auto}}
+@media(max-width:960px){.hero-g,.panel,.calc,.contact{grid-template-columns:minmax(0,1fr)}.arch{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}footer .wrap{grid-template-columns:1fr 1fr}.fig{min-height:320px}}
+@media(max-width:760px){.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--rule);padding:8px max(5vw,16px)}.links.open{display:flex}.links a{padding:12px 0}#menu{display:inline-flex;margin-left:auto}nav>.btn.pri{display:none}}
+@media(max-width:600px){.strip,.two{grid-template-columns:1fr 1fr}.arch,.steps,footer .wrap{grid-template-columns:1fr}.two{grid-template-columns:1fr}.fig{min-height:260px}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Main">
+  <a class="logo" href="#top"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="6" fill="#0b5d63"/><path d="M4 15h5l2-5 3 10 3-8 2 3h5" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Clinova</a>
+  <div class="links" id="links"><a href="#solutions">Solutions</a><a href="#platform">Platform</a><a href="#approach">Approach</a><a href="#roi">ROI</a><a href="#faq">FAQ</a></div>
+  <button class="btn" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+  <a class="btn pri" href="#contact">Book a consultation</a>
+</nav></header>
+
+<main id="top">
+<section class="band hero">
+  <div class="wrap">
+    <div class="hero-g">
+      <div>
+        <h1>Infrastructure that keeps care running, from bedside to data center.</h1>
+        <p class="lede" style="margin-top:20px">Clinova designs, builds and operates the software, clinical AI and HIPAA-ready data centers that hospitals, labs and life-science teams depend on — as one accountable partner.</p>
+        <div class="ctas"><a class="btn pri" href="#contact">Book a consultation</a><a class="btn" href="#solutions">Explore solutions</a></div>
+      </div>
+      <div class="fig" aria-label="Illustration: a heartbeat trace flowing into a server rack">
+        <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid meet" role="img">
+          <defs>
+            <linearGradient id="rk" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#16747b"/><stop offset="1" stop-color="#074348"/></linearGradient>
+            <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#e5484d" stop-opacity="0"/><stop offset=".4" stop-color="#e5484d"/></linearGradient>
+            <g id="unit"><rect width="196" height="34" rx="4" fill="#0a5056" stroke="#2a8c92"/><rect x="12" y="12" width="90" height="10" rx="2" fill="#063c40"/><circle class="led" cx="160" cy="17" r="4" fill="#e5484d"/><circle cx="176" cy="17" r="4" fill="#7fd1d4"/></g>
+          </defs>
+          <ellipse cx="470" cy="392" rx="150" ry="16" fill="#04383c" opacity=".7"/>
+          <rect x="360" y="40" width="220" height="350" rx="10" fill="url(#rk)"/>
+          <rect x="360" y="40" width="220" height="6" rx="3" fill="#3aa3a9"/>
+          <use href="#unit" x="372" y="64"/><use href="#unit" x="372" y="106"/><use href="#unit" x="372" y="148"/><use href="#unit" x="372" y="190"/>
+          <use href="#unit" x="372" y="232"/><use href="#unit" x="372" y="274"/><use href="#unit" x="372" y="316"/>
+          <g stroke="#ffffff22">
+            <line x1="0" y1="120" x2="350" y2="120"/><line x1="0" y1="210" x2="350" y2="210"/><line x1="0" y1="300" x2="350" y2="300"/>
+            <line x1="70" y1="60" x2="70" y2="360"/><line x1="140" y1="60" x2="140" y2="360"/><line x1="210" y1="60" x2="210" y2="360"/><line x1="280" y1="60" x2="280" y2="360"/>
+          </g>
+          <path class="pulse" d="M0 210 H70 l12 -18 l12 18 h22 l10 -70 l16 140 l14 -100 l10 30 h40 l14 -26 l14 26 H372" fill="none" stroke="url(#gl)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="372" cy="210" r="7" fill="#e5484d"/><circle cx="372" cy="210" r="14" fill="none" stroke="#e5484d" opacity=".5"/>
+          <text x="0" y="92" fill="#cfe2e2" font-family="Inter" font-size="14">Patient signal</text>
+          <text x="372" y="28" fill="#cfe2e2" font-family="Inter" font-size="14">Clinova data center</text>
+        </svg>
+      </div>
+    </div>
+    <div class="strip">
+      <div><b>Software</b>EHR integration and custom clinical apps</div>
+      <div><b>Clinical AI</b>Imaging, triage and documentation models</div>
+      <div><b>Data platform</b>FHIR-native lakehouse and analytics</div>
+      <div><b>Data center</b>Private, hybrid and sovereign cloud</div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="solutions">
+  <div class="wrap">
+    <h2>One partner for the whole clinical technology stack</h2>
+    <p class="lede" style="margin-top:16px">Pick an area to see what we deliver and how it is built.</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div id="panel" role="tabpanel"></div>
+  </div>
+</section>
+
+<section class="band alt" id="platform">
+  <div class="wrap">
+    <h2>The Clinova platform, layer by layer</h2>
+    <p class="lede" style="margin-top:16px">Every layer is designed for protected health information, audited end to end, and can be adopted on its own or as a whole.</p>
+    <div class="arch" id="arch"></div>
+  </div>
+</section>
+
+<section class="band" id="approach">
+  <div class="wrap">
+    <h2>From assessment to 24/7 operations</h2>
+    <div class="steps" id="steps"></div>
+    <h3 style="margin-top:64px">Who we work with</h3>
+    <div class="sectors" id="sectors"></div>
+  </div>
+</section>
+
+<section class="band alt" id="roi">
+  <div class="wrap">
+    <h2>Estimate what modernization could save</h2>
+    <p class="lede" style="margin-top:16px">Move the sliders to match your organization. The estimate updates as you go.</p>
+    <div class="calc">
+      <form id="calcf" onsubmit="return false">
+        <div class="field"><label for="beds">Licensed beds <output id="beds-o"></output></label><input type="range" id="beds" min="50" max="2000" step="10" value="400"></div>
+        <div class="field"><label for="it">Annual IT infrastructure spend <output id="it-o"></output></label><input type="range" id="it" min="1" max="120" step="1" value="18"></div>
+        <div class="field"><label for="docs">Clinician hours on documentation per week <output id="docs-o"></output></label><input type="range" id="docs" min="2" max="25" step="1" value="12"></div>
+        <div class="field"><label for="scope">Scope</label>
+          <select id="scope"><option value="full">Full stack: software, AI, data, data center</option><option value="infra">Data center and cloud only</option><option value="ai">Clinical AI and documentation only</option></select></div>
+      </form>
+      <div class="result" aria-live="polite">
+        <div>Estimated annual value</div>
+        <div class="big" id="total">$0</div>
+        <div class="bars" id="bars"></div>
+        <p style="font-size:13px;color:#cfe2e2;margin:20px 0 0">Illustrative model using planning assumptions (infrastructure savings of 12–22%, 25–35% documentation time recovered, 300 clinicians per 1,000 beds). Your assessment produces real figures.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap" style="max-width:860px">
+    <h2 style="margin-bottom:28px">Questions CIOs ask first</h2>
+    <div id="faqs"></div>
+  </div>
+</section>
+
+<section class="band alt" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Talk to a healthcare solutions architect</h2>
+      <p class="lede" style="margin-top:16px">Tell us where you are today. We reply within one business day with a short plan for a no-cost discovery session.</p>
+      <p style="margin-top:28px"><b>Email</b><br>solutions@clinova.health</p>
+      <p><b>Phone</b><br>+1 (415) 555-0142</p>
+    </div>
+    <form id="cf" novalidate>
+      <div class="two">
+        <div class="field"><label for="n">Full name</label><input id="n" autocomplete="name" required><span class="err" id="n-e"></span></div>
+        <div class="field"><label for="e">Work email</label><input id="e" type="email" autocomplete="email" required><span class="err" id="e-e"></span></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="o">Organization</label><input id="o" autocomplete="organization" required><span class="err" id="o-e"></span></div>
+        <div class="field"><label for="t">Organization type</label><select id="t"><option>Hospital or health system</option><option>Clinic or physician group</option><option>Diagnostic lab</option><option>Payer</option><option>Pharma or life sciences</option><option>Digital health company</option></select></div>
+      </div>
+      <div class="field"><label for="i">Main interest</label><select id="i"><option>Full-stack modernization</option><option>Healthcare software and integration</option><option>Clinical AI</option><option>Data platform and analytics</option><option>Data center and hybrid cloud</option><option>Security and compliance</option></select></div>
+      <div class="field"><label for="m">What are you trying to solve?</label><textarea id="m" rows="4"></textarea></div>
+      <div aria-hidden="true" style="position:absolute;left:-9999px"><label for="hp">Leave this field empty</label><input id="hp" tabindex="-1" autocomplete="off"></div>
+      <button class="btn pri" type="submit">Request consultation</button>
+      <div id="ok" role="status"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div><a class="logo" href="#top" style="color:#fff">Clinova Health Systems</a><p style="margin-top:12px">Healthcare software, clinical AI, data platforms and data center infrastructure.</p><p>© 2026 Clinova Health Systems</p></div>
+    <div><h4>Solutions</h4><a href="#solutions">Software</a><a href="#solutions">Clinical AI</a><a href="#solutions">Data platform</a><a href="#solutions">Data center</a></div>
+    <div><h4>Company</h4><a href="#approach">Approach</a><a href="#platform">Platform</a><a href="#faq">FAQ</a></div>
+    <div><h4>Get started</h4><a href="#contact">Book a consultation</a><a href="#roi">ROI estimator</a></div>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const SOL=[
+ {k:"software",t:"Healthcare software",h:"Software that fits clinical workflow",d:"Custom applications and integrations built around how clinicians actually work, connected to the EHR you already run.",i:[["EHR integration","HL7 v2, FHIR R4 and SMART on FHIR apps for Epic, Oracle Health and other EHRs"],["Patient experience","Portals, scheduling, remote monitoring and telehealth apps"],["Revenue cycle","Eligibility, coding assistance and claims automation"],["Modernization","Re-platforming legacy clinical systems without downtime"]],s:[["Standards","HL7, FHIR R4, DICOM, X12"],["Delivery","Agile squads with clinical informaticists"],["Hosting","Your cloud, ours, or on-premises"]]},
+ {k:"ai",t:"Clinical AI",h:"AI that clinicians can trust and audit",d:"Models deployed inside your security boundary, monitored for drift and bias, with a human in the loop where it matters.",i:[["Ambient documentation","Draft visit notes from conversation, reviewed and signed by the clinician"],["Imaging assist","Prioritized worklists and finding detection for radiology"],["Risk prediction","Sepsis, readmission and deterioration early-warning models"],["Operations AI","Bed flow, staffing and supply forecasting"]],s:[["Deployment","Private GPU clusters, no data leaves your boundary"],["Governance","Model cards, drift and bias monitoring"],["Integration","Results written back into the EHR"]]},
+ {k:"data",t:"Data platform",h:"One governed source of clinical truth",d:"A FHIR-native lakehouse that unifies EHR, imaging, lab, claims and device data for analytics, research and AI.",i:[["Interoperability hub","Ingest and normalize every source into FHIR and OMOP"],["Analytics","Quality measures, population health and executive dashboards"],["Research data","De-identified datasets with consent tracking"],["Master patient index","Probabilistic matching across facilities"]],s:[["Models","FHIR, OMOP CDM"],["Privacy","De-identification, role and attribute-based access"],["Latency","Streaming and batch pipelines"]]},
+ {k:"dc",t:"Data center and cloud",h:"Clinical-grade infrastructure, operated for you",d:"Private, hybrid and sovereign cloud designed for PHI, with high-availability architecture and round-the-clock operations.",i:[["Private cloud","Dedicated racks in Tier III facilities with redundant power and cooling"],["Hybrid cloud","Consistent operations across on-premises, AWS, Azure and Google Cloud"],["AI infrastructure","GPU clusters for training and inference on sensitive data"],["Disaster recovery","Immutable backups and tested failover for EHR and PACS"]],s:[["Availability","Architected for 99.99% on critical systems"],["Operations","24/7 network and security operations center"],["Residency","Region-locked data for local regulations"]]},
+ {k:"sec",t:"Security and compliance",h:"Security built for protected health information",d:"Controls, monitoring and evidence that keep you ready for audits and resilient against ransomware.",i:[["Zero-trust access","Identity-based access for staff, vendors and devices"],["Threat detection","Managed detection and response tuned to healthcare"],["Medical device security","Inventory and segmentation of connected devices"],["Audit readiness","Continuous evidence for HIPAA, HITRUST and SOC 2 programs"]],s:[["Frameworks","HIPAA, HITRUST, SOC 2, ISO 27001, GDPR"],["Encryption","At rest and in transit, customer-managed keys"],["Agreements","Business associate agreements as standard"]]}
+];
+const tabs=$("#tabs"),panel=$("#panel");
+tabs.innerHTML=SOL.map((s,i)=>`<button role="tab" id="tab-${s.k}" aria-selected="${i==0}">${s.t}</button>`).join("");
+function show(i){const s=SOL[i];
+ tabs.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-selected",j==i));
+ panel.innerHTML=`<div class="panel"><div><h3 style="font-size:28px">${s.h}</h3><p class="lede" style="margin-top:14px">${s.d}</p><ul>${s.i.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join("")}</ul></div><div class="spec"><h3>How it is built</h3><dl>${s.s.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join("")}</dl><a class="btn pri" style="margin-top:28px" href="#contact" data-i="${i}">Discuss ${s.t.toLowerCase()}</a></div></div>`;}
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show([...tabs.children].indexOf(b))});
+tabs.addEventListener("keydown",e=>{const c=[...tabs.children],i=c.indexOf(document.activeElement);if(i<0)return;let n=e.key=="ArrowRight"?(i+1)%c.length:e.key=="ArrowLeft"?(i-1+c.length)%c.length:-1;if(n>=0){c[n].focus();show(n)}});
+panel.addEventListener("click",e=>{const a=e.target.closest("[data-i]");if(a)$("#i").selectedIndex=[1,2,3,4,5][a.dataset.i]});
+show(0);
+
+$("#arch").innerHTML=[["Experience","Apps and portals","Clinician, patient and admin applications."],["Intelligence","Clinical AI","Governed models with human review."],["Data","Lakehouse","FHIR-native, de-identified where needed."],["Integration","Interop hub","HL7, FHIR, DICOM and X12 connectors."],["Foundation","Data center","Private and hybrid cloud, 24/7 operated."]].map(a=>`<div><small>${a[0]}</small><h3>${a[1]}</h3><p>${a[2]}</p></div>`).join("");
+$("#steps").innerHTML=[["Assess","Two-to-four-week review of systems, data flows, risk and costs."],["Design","Target architecture, roadmap and business case your board can approve."],["Build and migrate","Phased delivery with clinical validation and zero-downtime cutovers."],["Operate","24/7 monitoring, security operations and continuous improvement."]].map(s=>`<div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
+$("#sectors").innerHTML=["Hospitals and health systems","Physician groups","Diagnostic labs","Imaging centers","Payers","Pharma and life sciences","Digital health","Public health agencies"].map(s=>`<span>${s}</span>`).join("");
+$("#faqs").innerHTML=[["Will you sign a business associate agreement?","Yes. A BAA is standard on every engagement that touches protected health information."],["Can we keep our current EHR?","Yes. We integrate with your existing EHR through HL7 and FHIR rather than replacing it."],["Does patient data leave our environment for AI?","No. Models run inside your private cloud or ours, within your security boundary, and data is never used to train shared models."],["Can we start small?","Most clients begin with one area, such as disaster recovery or ambient documentation, and expand once value is proven."],["How long does a data center migration take?","A typical mid-size hospital moves in phases over four to nine months, with critical systems cut over during planned low-activity windows."]].map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("");
+
+const fmt=n=>n>=1e6?"$"+(n/1e6).toFixed(1)+"M":"$"+Math.round(n/1e3)+"K";
+function calc(){
+ const beds=+$("#beds").value,it=+$("#it").value*1e6,hrs=+$("#docs").value,sc=$("#scope").value;
+ $("#beds-o").textContent=beds.toLocaleString();$("#it-o").textContent="$"+$("#it").value+"M";$("#docs-o").textContent=hrs+" h";
+ const infra=sc!="ai"?it*(sc=="full"?.22:.12):0;
+ const clin=beds*.3,time=sc!="infra"?clin*hrs*.3*46*110:0;
+ const risk=sc!="ai"?it*.04:0;
+ const rows=[["Infrastructure savings",infra],["Clinician time recovered",time],["Downtime and breach risk reduced",risk]];
+ const tot=rows.reduce((a,r)=>a+r[1],0),mx=Math.max(...rows.map(r=>r[1]),1);
+ $("#total").textContent=fmt(tot);
+ $("#bars").innerHTML=rows.map(r=>`<div>${r[0]}<span style="float:right">${r[1]?fmt(r[1]):"Not in scope"}</span><i style="--w:${(r[1]/mx*100).toFixed(1)}%"></i></div>`).join("");
+}
+["#beds","#it","#docs","#scope"].forEach(s=>$(s).addEventListener("input",calc));calc();
+
+const menu=$("#menu"),links=$("#links");
+menu.addEventListener("click",()=>{const o=links.classList.toggle("open");menu.setAttribute("aria-expanded",o)});
+links.addEventListener("click",e=>{if(e.target.tagName=="A"){links.classList.remove("open");menu.setAttribute("aria-expanded",false)}});
+
+$("#cf").addEventListener("submit",e=>{
+ e.preventDefault();let ok=true;
+ const chk=(id,test,msg)=>{const v=$("#"+id).value.trim(),bad=!test(v);$("#"+id+"-e").textContent=bad?msg:"";$("#"+id).setAttribute("aria-invalid",bad);if(bad&&ok){$("#"+id).focus();ok=false}};
+ chk("n",v=>v.length>1,"Enter your full name.");
+ chk("e",v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),"Enter a work email like name@hospital.org.");
+ chk("o",v=>v.length>1,"Enter your organization's name.");
+ if(!ok)return;
+ const form=e.target,btn=form.querySelector("button[type=submit]"),box=$("#ok");
+ btn.disabled=true;btn.textContent="Sending…";box.style.display="none";
+ const body={name:$("#n").value,email:$("#e").value,organization:$("#o").value,orgType:$("#t").value,interest:$("#i").value,message:$("#m").value,website:$("#hp").value};
+ fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
+  .then(r=>r.json().catch(()=>({})).then(d=>({r,d})))
+  .then(({r,d})=>{
+   if(r.ok&&d.ok){box.className="";box.textContent=`Thank you, ${body.name.trim()}. Your request was received. A solutions architect will reply to ${body.email.trim()} within one business day.`;form.reset();}
+   else if(d.errors){const map={name:"n",email:"e",organization:"o"};for(const k in d.errors){const id=map[k];if(id){$("#"+id+"-e").textContent=d.errors[k];$("#"+id).setAttribute("aria-invalid",true)}}box.className="bad";box.textContent="Please fix the highlighted fields and send again.";}
+   else{box.className="bad";box.textContent=(d.error||"We couldn't send your request.")+" You can also email solutions@clinova.health.";}
+  })
+  .catch(()=>{box.className="bad";box.textContent="We couldn't reach the server. Check your connection and try again, or email solutions@clinova.health.";})
+  .finally(()=>{box.style.display="block";btn.disabled=false;btn.textContent="Request consultation";});
+});
+}
+</script>
+</body>
+</html>

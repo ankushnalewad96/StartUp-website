@@ -1,0 +1,17 @@
+{
+  "name": "clinova-website",
+  "version": "1.0.0",
+  "description": "Healthcare technology website (software, clinical AI, data platform, data center) with a zero-dependency Node.js backend for consultation requests.",
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --env-file-if-exists=.env --watch server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}
