@@ -1,0 +1,23 @@
+// Cloudflare Workers config: website + backend + database on nalewad.com (free plan).
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "nalewad-website",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    // These paths run the Worker code; everything else is served straight from Cloudflare's CDN.
+    "run_worker_first": ["/api/*", "/admin", "/admin/*"]
+  },
+  // The database is created automatically on the first deploy.
+  "d1_databases": [
+    { "binding": "DB", "database_name": "nalewad-leads" }
+  ],
+  // Your domain. It must be added to this Cloudflare account first (README, step 1).
+  "routes": [
+    { "pattern": "nalewad.com", "custom_domain": true },
+    { "pattern": "www.nalewad.com", "custom_domain": true }
+  ],
+  "observability": { "enabled": true }
+}

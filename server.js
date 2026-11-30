@@ -86,7 +86,7 @@ async function handleContact(req, res) {
     console.error("[store] failed:", e.message);
     return json(res, 500, { ok: false, error: "We couldn't save your request. Email us directly instead." });
   }
-  notify(lead).catch(e => console.error("[notify] failed:", e.message)); // don't block the visitor on email
+  notify(lead, process.env).catch(e => console.error("[notify] failed:", e.message)); // don't block the visitor on email
   console.log(`[lead] #${lead.id} ${lead.organization} (${lead.interest})`);
   return json(res, 201, { ok: true, id: lead.id });
 }
@@ -96,6 +96,7 @@ async function serveStatic(req, res, pathname) {
   if (rel.endsWith("/")) rel += "index.html";
   const file = path.normalize(path.join(ROOT, rel));
   if (!file.startsWith(ROOT + path.sep)) return send(res, 403, "Forbidden");
+  if (path.basename(file).startsWith("_")) return send(res, 404, "Not found"); // Cloudflare config files like _headers
   try {
     const s = await stat(file);
     if (!s.isFile()) throw new Error("not a file");
@@ -119,7 +120,7 @@ const server = http.createServer(async (req, res) => {
       return await handleContact(req, res);
     }
     if (pathname === "/admin" || pathname === "/admin/leads.csv") {
-      const auth = checkAuth(req);
+      const auth = checkAuth(req.headers.authorization, process.env);
       if (auth === "disabled") return send(res, 503, "Admin is disabled. Set ADMIN_PASSWORD to enable it.", { "Content-Type": "text/plain; charset=utf-8" });
       if (!auth) return send(res, 401, "Sign in required", { "WWW-Authenticate": 'Basic realm="Clinova admin", charset="UTF-8"', "Content-Type": "text/plain; charset=utf-8" });
       const leads = await store.list(500);
