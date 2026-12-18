@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b5d63">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>AK AI Software Technologies | Healthcare Software, AI &amp; Data Center Solutions, Pune</title>
+<meta name="description" content="AK AI Software Technologies: healthcare software, clinical AI, data platforms, cloud and data center solutions for hospitals, clinics, labs and health-tech teams worldwide. Based in Pune, India.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://nalewad.com/">
+<meta property="og:title" content="AK AI Software Technologies">
+<meta property="og:description" content="Healthcare software, clinical AI, data platforms, cloud and data center solutions. Erandwane, Pune.">
+<meta property="og:url" content="https://nalewad.com/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_IN">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"AK AI Software Technologies","url":"https://nalewad.com/","foundingDate":"2026","numberOfEmployees":{"@type":"QuantitativeValue","value":15},"telephone":["+91-9172158105","+91-7020012392"],"address":{"@type":"PostalAddress","addressLocality":"Erandwane, Pune","addressRegion":"Maharashtra","addressCountry":"IN"},"areaServed":"Worldwide","knowsLanguage":["en","hi","mr"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clinical, exact — a hospital's chief of medicine talking to its CIO.
+   IDEA: the page behaves like a bedside monitor wired into a server rack: vital signs become data.
+   PICTURE: an ECG trace running across the hero and terminating in a live rack of glowing nodes.
+   COLOUR and TYPE: white ground, ink #14161a, deep teal #0b5d63 fields, pulse red #e5484d as the single accent; Libre Caslon Text + Inter.
+   LAYOUT: full-bleed teal hero, ruled figure column, tabbed solution explorer, ROI calculator, contact in one calm column. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e8eeee);--mut:light-dark(#4b5560,#9fb0b2);
+--teal:#0b5d63;--teal2:light-dark(#e7f1f1,#12262a);--rule:light-dark(#dde3e4,#22343a);--red:#e5484d;--card:light-dark(#fff,#111c1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,56px)}h2{font-size:clamp(30px,3.6vw,44px)}h3{font-size:21px;line-height:1.25}
+p{margin:0 0 1em;max-width:66ch}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+.lede{font-size:18px;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:6px;font:600 15px Inter,sans-serif;text-decoration:none;border:1.5px solid currentColor;cursor:pointer;background:none;color:inherit}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{filter:brightness(1.08)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+/* nav */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+nav{display:flex;align-items:center;gap:28px;padding:12px max(5vw,16px,env(safe-area-inset-right)) 12px max(5vw,16px,env(safe-area-inset-left));max-width:1340px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font:700 19px "Libre Caslon Text",serif;text-decoration:none}
+.links{display:flex;gap:24px;margin-left:auto;font-size:15px}
+.links a{text-decoration:none;color:var(--mut);padding:10px 0}.links a:hover{color:var(--ink)}
+#menu{display:none}
+/* hero */
+.hero{background:var(--teal);color:#f2f7f7;padding-bottom:0}
+.hero-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:center}
+.hero .lede{color:#cfe2e2}
+.hero .btn:not(.pri){color:#fff}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.fig{position:relative;min-height:400px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #ffffff2e;margin-top:56px}
+.strip div{padding:22px 20px 26px 0;font-size:15px;color:#cfe2e2}
+.strip b{display:block;font:400 22px "Libre Caslon Text",serif;color:#fff;margin-bottom:2px}
+/* solutions */
+.tabs{display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--rule);margin:36px 0 0}
+.tabs button{flex:none;min-height:48px;padding:0 18px;border:0;background:none;font:500 15px Inter,sans-serif;color:var(--mut);cursor:pointer;border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--red)}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;padding-top:40px}
+.panel ul{list-style:none;padding:0;margin:0}
+.panel li{padding:14px 0;border-top:1px solid var(--rule)}
+.panel li b{display:block;font-weight:600}
+.panel li span{color:var(--mut);font-size:15px}
+.spec{background:var(--teal2);border-radius:10px;padding:28px}
+.spec dl{display:grid;grid-template-columns:auto 1fr;gap:10px 20px;margin:20px 0 0;font-size:15px}
+.spec dt{color:var(--mut)}.spec dd{margin:0;font-weight:500}
+/* architecture */
+.alt{background:var(--teal2)}
+.arch{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin-top:40px;background:var(--rule);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.arch div{background:var(--card);padding:22px}
+.arch small{display:block;color:var(--red);font-weight:600;font-size:13px;margin-bottom:8px}
+.arch p{font-size:15px;color:var(--mut);margin:8px 0 0}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:40px;counter-reset:s}
+.steps div{border-top:2px solid var(--ink);padding-top:16px;counter-increment:s}
+.steps div::before{content:"Step " counter(s);display:block;font-size:13px;color:var(--mut);margin-bottom:6px}
+.steps p{font-size:15px;color:var(--mut);margin-top:8px}
+/* sectors */
+.sectors{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.sectors span{padding:10px 16px;border:1px solid var(--rule);border-radius:40px;font-size:15px}
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:40px;align-items:start}
+label{display:block;font-weight:500;margin:0 0 6px}
+.field{margin-bottom:22px}
+.field output{float:right;font-variant-numeric:tabular-nums;color:var(--mut)}
+input[type=range]{width:100%;accent-color:var(--red);height:32px}
+input:not([type=range]),select,textarea{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border:1px solid var(--rule);border-radius:6px;background:var(--card);color:var(--ink);min-height:46px}
+.result{background:var(--teal);color:#fff;border-radius:10px;padding:32px}
+.result .big{font:400 clamp(40px,6vw,64px)/1 "Libre Caslon Text",serif;margin:8px 0 18px;white-space:nowrap}
+.bars div{margin:12px 0 0;font-size:14px}
+.bars i{display:block;height:8px;border-radius:4px;background:#ffffff33;margin-top:6px;overflow:hidden}
+.bars i::after{content:"";display:block;height:100%;width:var(--w);background:#fff;transition:width .4s}
+.note{font-size:13px;color:var(--mut)}
+/* faq */
+details{border-top:1px solid var(--rule);padding:4px 0}
+details:last-child{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;padding:16px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font-size:22px;line-height:1;color:var(--red)}
+details[open] summary::after{content:"–"}
+details p{color:var(--mut)}
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.err{color:var(--red);font-size:13px;min-height:18px;display:block;margin-top:4px}
+#ok{display:none;background:var(--teal2);border-left:4px solid var(--teal);padding:18px 20px;border-radius:6px;margin-top:16px}
+#ok.bad{border-left-color:var(--red)}
+.btn:disabled{opacity:.6;cursor:wait}
+#cf{position:relative}
+footer{background:#14161a;color:#b8c3c5;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
+footer h4{color:#fff;font:600 14px Inter,sans-serif;margin:0 0 12px}
+footer a{display:block;text-decoration:none;padding:4px 0}footer a:hover{color:#fff}
+.pulse{stroke-dasharray:1400;stroke-dashoffset:1400;animation:trace 3.2s cubic-bezier(.6,0,.3,1) .3s forwards}
+@keyframes trace{to{stroke-dashoffset:0}}
+.led{animation:blink 2.4s infinite}
+@keyframes blink{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none;stroke-dashoffset:0}.led{animation:none}html{scroll-behavior:auto}}
+/* brand + illustrations */
+.logo b{font:700 20px Inter,sans-serif;letter-spacing:-.02em}
+.logo span{font:500 13px Inter,sans-serif;color:var(--mut);display:block;margin-top:-2px}
+.logo .lt{display:flex;flex-direction:column;line-height:1.15}
+.art{background:var(--teal2);border-radius:12px;overflow:hidden;margin-bottom:20px}
+.art svg{display:block;width:100%;height:auto}
+.about{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:56px;align-items:center}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink);margin-top:32px}
+.figs div{padding:18px 16px 0 0}
+.figs b{display:block;font:400 clamp(36px,4.4vw,52px)/1 "Libre Caslon Text",serif;color:var(--teal)}
+.figs span{display:block;margin-top:8px;font-size:15px;color:var(--mut)}
+:root[data-theme=dark] .figs b{color:#7fd1d4}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .figs b{color:#7fd1d4}}
+.reach{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.wa{background:#1f8f4e;border-color:#1f8f4e;color:#fff}
+.world{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center;margin-top:64px;padding-top:48px;border-top:1px solid var(--rule)}
+.zones{display:grid;gap:10px;margin-top:8px}
+.zone{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:12px;align-items:center;font-size:15px}
+.zone i{display:block;height:10px;border-radius:5px;background:var(--rule);position:relative;overflow:hidden}
+.zone i::after{content:"";position:absolute;top:0;bottom:0;left:var(--l);width:var(--w);background:var(--teal);border-radius:5px}
+:root[data-theme=dark] .zone i::after{background:#4fb3b8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .zone i::after{background:#4fb3b8}}
+.zone time{color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rules{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.rules li{padding:12px 0;border-top:1px solid var(--rule);font-size:15px}
+.rules b{display:block}
+.cur{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+.cur button{min-height:44px;min-width:56px;padding:0 14px;border:1px solid var(--rule);border-radius:40px;background:var(--card);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.cur button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media(max-width:960px){.world{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media(max-width:600px){.rules{grid-template-columns:minmax(0,1fr)}.zone{grid-template-columns:minmax(0,7em) minmax(0,1fr) auto;font-size:14px}}
+/* touch & small-screen comfort */
+.logo{min-height:44px}
+input[type=range]{height:44px;cursor:pointer}
+.contact-l p a{display:inline-block;padding:10px 0;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
+#menu svg{margin-right:8px}
+.mcta{display:none}
+@media(hover:none){.btn:hover{filter:none}}
+@media(max-width:960px){.about,.hero-g,.panel,.calc,.contact{grid-template-columns:minmax(0,1fr)}.hero-g{gap:32px}.arch{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}footer .wrap{grid-template-columns:1fr 1fr}.fig{min-height:0;aspect-ratio:600/420;max-width:640px;width:100%;margin:0 auto}
+  .tabs{flex-wrap:wrap;gap:8px;border:0;overflow:visible}
+  .tabs button{border:1px solid var(--rule);border-radius:40px;min-height:44px;padding:0 16px}
+  .tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}}
+@media(max-width:760px){
+  .links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--rule);padding:8px max(5vw,16px) 16px;box-shadow:0 12px 24px -12px #0003}
+  .links.open{display:flex}.links a{padding:14px 0;font-size:17px;color:var(--ink);border-bottom:1px solid var(--rule)}.links a:last-child{border:0}
+  #menu{display:inline-flex;margin-left:auto}nav>.btn.pri{display:none}
+  .panel{padding-top:28px;gap:28px}
+  .mcta{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;box-shadow:0 8px 24px #0004;transition:transform .25s,opacity .25s}
+  .mcta.hide{transform:translateY(140%);opacity:0;pointer-events:none}
+  footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  footer a{padding:9px 0}
+}
+@media(max-width:600px){
+  .band{padding-top:44px;padding-bottom:44px}.hero{padding-bottom:0}
+  .lede{font-size:17px}
+  .ctas .btn,#cf button[type=submit],.spec .btn{width:100%}
+  .fig text{font-size:24px}
+  .strip{margin-top:28px}.strip div{padding:16px 12px 18px 0}
+  .arch,.steps,footer .wrap,.two{grid-template-columns:minmax(0,1fr)}
+  .steps{gap:24px}
+  .spec{padding:22px}.spec dl{grid-template-columns:minmax(0,1fr)}.spec dd{margin-bottom:8px}
+  .result{padding:24px}
+  .sectors span{font-size:14px;padding:9px 14px}
+  footer .wrap{gap:24px}
+}
+@media(max-width:420px){.logo span{display:none}.figs{grid-template-columns:minmax(0,1fr)}.figs div{display:flex;align-items:baseline;gap:14px;padding:14px 0;border-bottom:1px solid var(--rule)}.figs span{margin:0}}
+@media(max-width:360px){h1{font-size:31px}h2{font-size:27px}.strip{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Main">
+  <a class="logo" href="#top" aria-label="AK AI Software Technologies, home"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#0b5d63"/><text x="18" y="21" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="15" fill="#fff">AK</text><path d="M6 28h8l2-3 3 5 2-2h9" fill="none" stroke="#e5484d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lt"><b>AK AI</b><span>Software Technologies</span></span></a>
+  <div class="links" id="links"><a href="#solutions">Solutions</a><a href="#about">About</a><a href="#platform">Platform</a><a href="#approach">Approach</a><a href="#roi">ROI</a><a href="#faq">FAQ</a></div>
+  <button class="btn" id="menu" aria-expanded="false" aria-controls="links"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 1h16M1 7h16M1 13h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Menu</button>
+  <a class="btn pri" href="#contact">Book a consultation</a>
+</nav></header>
+
+<main id="top">
+<section class="band hero">
+  <div class="wrap">
+    <div class="hero-g">
+      <div>
+        <h1>Healthcare technology that keeps care running, from bedside to data center.</h1>
+        <p class="lede" style="margin-top:20px">AK AI Software Technologies builds healthcare software, clinical AI, data platforms and secure cloud and data center infrastructure for hospitals, clinics, labs and health-tech teams around the world. One accountable team, based in Pune and working across time zones.</p>
+        <div class="ctas"><a class="btn pri" href="#contact">Book a consultation</a><a class="btn" href="#solutions">Explore solutions</a></div>
+      </div>
+      <div class="fig" aria-label="Illustration: a heartbeat trace flowing into a server rack">
+        <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid meet" role="img">
+          <defs>
+            <linearGradient id="rk" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#16747b"/><stop offset="1" stop-color="#074348"/></linearGradient>
+            <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#e5484d" stop-opacity="0"/><stop offset=".4" stop-color="#e5484d"/></linearGradient>
+            <g id="unit"><rect width="196" height="34" rx="4" fill="#0a5056" stroke="#2a8c92"/><rect x="12" y="12" width="90" height="10" rx="2" fill="#063c40"/><circle class="led" cx="160" cy="17" r="4" fill="#e5484d"/><circle cx="176" cy="17" r="4" fill="#7fd1d4"/></g>
+          </defs>
+          <ellipse cx="470" cy="392" rx="150" ry="16" fill="#04383c" opacity=".7"/>
+          <rect x="360" y="40" width="220" height="350" rx="10" fill="url(#rk)"/>
+          <rect x="360" y="40" width="220" height="6" rx="3" fill="#3aa3a9"/>
+          <use href="#unit" x="372" y="64"/><use href="#unit" x="372" y="106"/><use href="#unit" x="372" y="148"/><use href="#unit" x="372" y="190"/>
+          <use href="#unit" x="372" y="232"/><use href="#unit" x="372" y="274"/><use href="#unit" x="372" y="316"/>
+          <g stroke="#ffffff22">
+            <line x1="0" y1="120" x2="350" y2="120"/><line x1="0" y1="210" x2="350" y2="210"/><line x1="0" y1="300" x2="350" y2="300"/>
+            <line x1="70" y1="60" x2="70" y2="360"/><line x1="140" y1="60" x2="140" y2="360"/><line x1="210" y1="60" x2="210" y2="360"/><line x1="280" y1="60" x2="280" y2="360"/>
+          </g>
+          <path class="pulse" d="M0 210 H70 l12 -18 l12 18 h22 l10 -70 l16 140 l14 -100 l10 30 h40 l14 -26 l14 26 H372" fill="none" stroke="url(#gl)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="372" cy="210" r="7" fill="#e5484d"/><circle cx="372" cy="210" r="14" fill="none" stroke="#e5484d" opacity=".5"/>
+          <text x="0" y="92" fill="#cfe2e2" font-family="Inter" font-size="14">Patient signal</text>
+          <text x="372" y="28" fill="#cfe2e2" font-family="Inter" font-size="14">Your data center</text>
+        </svg>
+      </div>
+    </div>
+    <div class="strip">
+      <div><b>Software</b>EHR integration and custom clinical apps</div>
+      <div><b>Clinical AI</b>Imaging, triage and documentation models</div>
+      <div><b>Data platform</b>Unified clinical data and analytics</div>
+      <div><b>Data center</b>Cloud, hybrid and on-premises setups</div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="solutions">
+  <div class="wrap">
+    <h2>One partner for the whole clinical technology stack</h2>
+    <p class="lede" style="margin-top:16px">Pick an area to see what we deliver and how it is built.</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div id="panel" role="tabpanel"></div>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <div>
+      <h2>Built in Pune, delivered wherever you are</h2>
+      <p class="lede" style="margin-top:16px">AK AI Software Technologies was founded in 2026 in Erandwane, Pune. Our engineers, data specialists and AI developers work directly with doctors, lab heads and hospital IT teams, so what we build fits how care is actually delivered. We work on-site in and around Pune and remotely with clients in any country.</p>
+      <div class="figs" aria-label="Company figures">
+        <div><b>2026</b><span>Founded in Pune</span></div>
+        <div><b>15</b><span>Team members</span></div>
+        <div><b>10</b><span>Projects delivered</span></div>
+      </div>
+    </div>
+    <div class="art" id="art-about" role="img" aria-label="Illustration: the AK AI team at work in the Pune office"></div>
+  </div>
+</section>
+
+<section class="band alt" id="platform">
+  <div class="wrap">
+    <h2>How our solutions fit together</h2>
+    <p class="lede" style="margin-top:16px">Every layer is designed for patient data from day one. Start with the one you need and add the rest when you're ready.</p>
+    <div class="arch" id="arch"></div>
+  </div>
+</section>
+
+<section class="band" id="approach">
+  <div class="wrap">
+    <h2>From first call to ongoing support</h2>
+    <div class="steps" id="steps"></div>
+    <h3 style="margin-top:64px">Who we work with</h3>
+    <div class="sectors" id="sectors"></div>
+    <div class="world" id="global">
+      <div>
+        <h2>Working with you, wherever you are</h2>
+        <p class="lede" style="margin-top:16px">We work in English, meet on your schedule, and build to the data protection rules of the country you operate in.</p>
+        <ul class="rules">
+          <li><b>India</b>DPDP Act 2023, ABDM</li>
+          <li><b>United States</b>HIPAA, HL7 FHIR</li>
+          <li><b>Europe and UK</b>GDPR, UK GDPR</li>
+          <li><b>Middle East</b>Local health data and hosting rules</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Our working hours in your time zone</h3>
+        <p style="color:var(--mut);font-size:15px;margin:6px 0 16px">Our core hours are 9:00 to 19:00 India time. The bar shows when that is for you.</p>
+        <div class="zones" id="zones"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="roi">
+  <div class="wrap">
+    <h2>Estimate what modernization could save</h2>
+    <p class="lede" style="margin-top:16px">Move the sliders to match your organization. The estimate updates as you go.</p>
+    <div class="calc">
+      <form id="calcf" onsubmit="return false">
+        <div class="cur" role="group" aria-label="Currency" id="cur"></div>
+        <div class="field"><label for="beds">Licensed beds <output id="beds-o"></output></label><input type="range" id="beds" min="50" max="2000" step="10" value="400"></div>
+        <div class="field"><label for="it">Annual IT infrastructure spend <output id="it-o"></output></label><input type="range" id="it" min="0.5" max="50" step="0.5" value="5"></div>
+        <div class="field"><label for="docs">Clinician hours on documentation per week <output id="docs-o"></output></label><input type="range" id="docs" min="2" max="25" step="1" value="12"></div>
+        <div class="field"><label for="scope">Scope</label>
+          <select id="scope"><option value="full">Full stack: software, AI, data, data center</option><option value="infra">Data center and cloud only</option><option value="ai">Clinical AI and documentation only</option></select></div>
+      </form>
+      <div class="result" aria-live="polite">
+        <div>Estimated annual value</div>
+        <div class="big" id="total">0</div>
+        <div class="bars" id="bars"></div>
+        <p style="font-size:13px;color:#cfe2e2;margin:20px 0 0">Illustrative estimate using planning assumptions: 12–22% infrastructure savings, 30% of documentation time recovered, 300 clinicians per 1,000 beds, clinician time valued at <span id="rate"></span> an hour. A free assessment gives you real figures.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap" style="max-width:860px">
+    <h2 style="margin-bottom:28px">Common questions</h2>
+    <div id="faqs"></div>
+  </div>
+</section>
+
+<section class="band alt" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Talk to our healthcare solutions team</h2>
+      <p class="lede" style="margin-top:16px">Call us, message us on WhatsApp, or send the form from anywhere in the world. We reply within one business day and set up a free discovery call in your time zone.</p>
+      <div class="contact-l">
+      <p style="margin-top:28px"><b>Phone</b><br><a href="tel:+919172158105">+91 91721 58105</a><br><a href="tel:+917020012392">+91 70200 12392</a></p>
+      <p><b>Office</b><br>Erandwane, Pune, Maharashtra, India</p>
+      <p><b>Clients</b><br>Worldwide, on-site in Pune or remote</p>
+      <div class="reach"><a class="btn wa" href="https://wa.me/919172158105">Message on WhatsApp</a><a class="btn" href="tel:+919172158105">Call now</a></div>
+      </div>
+    </div>
+    <form id="cf" novalidate>
+      <div class="two">
+        <div class="field"><label for="n">Full name</label><input id="n" autocomplete="name" required><span class="err" id="n-e"></span></div>
+        <div class="field"><label for="e">Work email</label><input id="e" type="email" autocomplete="email" required><span class="err" id="e-e"></span></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="o">Organization</label><input id="o" autocomplete="organization" required><span class="err" id="o-e"></span></div>
+        <div class="field"><label for="t">Organization type</label><select id="t"><option>Hospital or health system</option><option>Clinic or physician group</option><option>Diagnostic lab</option><option>Payer</option><option>Pharma or life sciences</option><option>Digital health company</option></select></div>
+      </div>
+      <div class="two"><div class="field"><label for="c">Country</label><select id="c" autocomplete="country-name"><option>India</option><option>United States</option><option>United Kingdom</option><option>United Arab Emirates</option><option>Saudi Arabia</option><option>Qatar</option><option>Oman</option><option>Kuwait</option><option>Bahrain</option><option>Germany</option><option>France</option><option>Netherlands</option><option>Ireland</option><option>Canada</option><option>Australia</option><option>New Zealand</option><option>Singapore</option><option>Malaysia</option><option>South Africa</option><option>Kenya</option><option>Nigeria</option><option>Bangladesh</option><option>Nepal</option><option>Sri Lanka</option><option>Other</option></select></div>
+      <div class="field"><label for="i">Main interest</label><select id="i"><option>Full-stack modernization</option><option>Healthcare software and integration</option><option>Clinical AI</option><option>Data platform and analytics</option><option>Data center and hybrid cloud</option><option>Security and compliance</option></select></div></div>
+      <div class="field"><label for="m">What are you trying to solve?</label><textarea id="m" rows="4"></textarea></div>
+      <div aria-hidden="true" style="position:absolute;left:-9999px"><label for="hp">Leave this field empty</label><input id="hp" tabindex="-1" autocomplete="off"></div>
+      <button class="btn pri" type="submit">Request consultation</button>
+      <div id="ok" role="status"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<a class="btn pri mcta hide" id="mcta" href="#contact">Book a consultation</a>
+
+<footer class="band">
+  <div class="wrap">
+    <div><a class="logo" href="#top" style="color:#fff" aria-label="AK AI Software Technologies, home"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#0b5d63"/><text x="18" y="21" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="15" fill="#fff">AK</text><path d="M6 28h8l2-3 3 5 2-2h9" fill="none" stroke="#e5484d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lt"><b>AK AI</b><span style="color:#b8c3c5">Software Technologies</span></span></a><p style="margin-top:14px">Healthcare software, clinical AI, data platforms, cloud and data center solutions.</p><p>Erandwane, Pune, Maharashtra<br><a href="tel:+919172158105" style="display:inline;padding:0">+91 91721 58105</a> · <a href="tel:+917020012392" style="display:inline;padding:0">+91 70200 12392</a></p><p>© 2026 AK AI Software Technologies</p></div>
+    <div><h4>Solutions</h4><a href="#solutions">Software</a><a href="#solutions">Clinical AI</a><a href="#solutions">Data platform</a><a href="#solutions">Data center</a></div>
+    <div><h4>Company</h4><a href="#about">About us</a><a href="#approach">Approach</a><a href="#platform">Platform</a><a href="#faq">FAQ</a></div>
+    <div><h4>Get started</h4><a href="#contact">Book a consultation</a><a href="#roi">ROI estimator</a></div>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const SOL=[
+ {k:"software",t:"Healthcare software",h:"Software that fits clinical workflow",d:"Custom applications and integrations built around how doctors, nurses and staff actually work, connected to the systems you already run.",i:[["HIS and EHR integration","HL7, FHIR and API integrations with your hospital information system, EHR and lab systems"],["Patient apps","Portals, appointment booking, teleconsultation and remote monitoring apps"],["Billing and claims","Insurance eligibility, claims and billing automation for providers, payers and TPAs"],["Modernization","Moving legacy clinical software to modern, secure platforms"]],s:[["Standards","HL7, FHIR R4, DICOM, ABDM"],["Delivery","Small agile teams working with your clinical staff"],["Hosting","Your cloud, on-premises, or managed by us"]]},
+ {k:"ai",t:"Clinical AI",h:"AI that clinicians can trust and check",d:"AI models that run inside your own environment, are tested on your data, and keep a doctor in the loop where it matters.",i:[["Clinical documentation","Draft notes and discharge summaries for the doctor to review and sign"],["Imaging assist","Worklist prioritisation and finding detection for radiology"],["Risk prediction","Early-warning models for readmission and patient deterioration"],["Operations AI","Bed, staffing and pharmacy stock forecasting"]],s:[["Deployment","Your servers or private cloud; patient data stays with you"],["Governance","Accuracy, drift and bias monitoring"],["Integration","Results written back into your HIS or EHR"]]},
+ {k:"data",t:"Data platform",h:"One trusted source of clinical data",d:"A data platform that brings HIS, lab, imaging, billing and device data together for reporting, research and AI.",i:[["Integration hub","Collect and standardise data from every system into FHIR"],["Dashboards","Quality, occupancy, revenue and management dashboards"],["Research data","De-identified datasets with consent tracking"],["Patient matching","Link records of the same patient across branches"]],s:[["Formats","FHIR, OMOP"],["Privacy","De-identification and role-based access"],["Pipelines","Real-time and scheduled data flows"]]},
+ {k:"dc",t:"Data center and cloud",h:"Reliable infrastructure for clinical systems",d:"We design, set up and manage cloud, hybrid and on-premises infrastructure for hospitals and health-tech teams.",i:[["Data center design","Server room, rack, network and storage design for hospitals and colocation"],["Cloud and hybrid","AWS, Azure and Google Cloud set up alongside your on-premises systems"],["AI infrastructure","GPU servers sized for imaging and language models"],["Backup and recovery","Tested backups and failover for HIS, EHR and PACS"]],s:[["Availability","High-availability design for critical systems"],["Support","Monitoring and managed support plans"],["Data location","Hosting in the country or region you choose"]]},
+ {k:"sec",t:"Security and compliance",h:"Security built for patient data",d:"Controls, monitoring and documentation that protect patient records and keep you ready for audits.",i:[["Access control","Role-based, multi-factor access for staff, vendors and devices"],["Threat monitoring","Alerts for suspicious activity and ransomware"],["Medical device security","Inventory and network separation for connected devices"],["Audit readiness","Policies and evidence for DPDP Act, HIPAA, GDPR and ISO 27001 programmes"]],s:[["Built to","DPDP Act, ABDM, HIPAA, GDPR, ISO 27001"],["Encryption","At rest and in transit"],["Agreements","NDAs and data processing agreements on request"]]}
+];
+
+const T="#0b5d63",T2="#16747b",L="#7fd1d4",R="#e5484d",W="#ffffff",G="#c9dcdc",F="#f4f9f9";
+const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join("");
+const sv=(b)=>`<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><ellipse cx="240" cy="284" rx="200" ry="10" fill="${T}" opacity=".12"/>${b}</svg>`;
+const ART={
+software:sv(`<rect x="40" y="26" width="400" height="244" rx="14" fill="${W}" stroke="${G}"/>
+<path d="M40 40a14 14 0 0 1 14-14h372a14 14 0 0 1 14 14v22H40z" fill="${T}"/>
+<circle cx="62" cy="44" r="5" fill="${R}"/><circle cx="80" cy="44" r="5" fill="${L}"/><circle cx="98" cy="44" r="5" fill="${W}" opacity=".5"/>
+<rect x="40" y="62" width="92" height="208" fill="#eef6f6"/>
+${rep(6,i=>`<rect x="56" y="${84+i*28}" width="${i==1?64:52}" height="10" rx="5" fill="${i==1?T:G}"/>`)}
+<rect x="150" y="80" width="168" height="88" rx="10" fill="${F}" stroke="#dbe9e9"/><circle cx="180" cy="112" r="17" fill="${L}"/><circle cx="180" cy="106" r="7" fill="${T}"/><path d="M168 124a12 9 0 0 1 24 0" fill="${T}"/>
+<rect x="206" y="100" width="94" height="10" rx="5" fill="${T}"/><rect x="206" y="118" width="66" height="8" rx="4" fill="${G}"/><rect x="166" y="142" width="44" height="14" rx="7" fill="${R}" opacity=".18"/><rect x="216" y="142" width="54" height="14" rx="7" fill="${L}" opacity=".5"/>
+<rect x="330" y="80" width="94" height="88" rx="10" fill="${T}"/><path d="M340 128h16l6-16 8 32 7-22 5 6h28" fill="none" stroke="${R}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="342" y="94" width="40" height="7" rx="3" fill="${L}"/>
+<rect x="150" y="182" width="274" height="74" rx="10" fill="${F}" stroke="#dbe9e9"/>
+${rep(8,i=>{const h=[22,34,28,44,38,52,46,30][i];return `<rect x="${170+i*30}" y="${244-h}" width="16" height="${h}" rx="3" fill="${i==5?R:T2}"/>`})}`),
+ai:sv(`<rect x="40" y="26" width="220" height="244" rx="14" fill="#0b2e32"/>
+<path d="M150 60c-40 0-70 30-74 80-3 40 4 80 14 108h120c10-28 17-68 14-108-4-50-34-80-74-80z" fill="${L}" opacity=".08"/>
+<ellipse cx="118" cy="150" rx="30" ry="62" fill="${L}" opacity=".16"/><ellipse cx="182" cy="150" rx="30" ry="62" fill="${L}" opacity=".16"/>
+<line x1="150" y1="70" x2="150" y2="250" stroke="${L}" stroke-width="6" opacity=".5" stroke-linecap="round"/>
+${rep(6,i=>`<path d="M150 ${92+i*24}c-22-8-46-4-62 12M150 ${92+i*24}c22-8 46-4 62 12" fill="none" stroke="${L}" stroke-width="3" opacity=".45" stroke-linecap="round"/>`)}
+<rect x="164" y="118" width="46" height="42" rx="4" fill="none" stroke="${R}" stroke-width="3" stroke-dasharray="7 5"/><rect x="164" y="104" width="30" height="10" rx="3" fill="${R}"/>
+${(()=>{const c=[[300,[90,150,210]],[370,[70,120,180,230]],[440,[120,180]]];let l="",n="";c.forEach(([x,ys],ci)=>{ys.forEach(y=>{if(ci<2)c[ci+1][1].forEach(y2=>l+=`<line x1="${x}" y1="${y}" x2="${c[ci+1][0]}" y2="${y2}" stroke="${T2}" stroke-width="1.5" opacity=".45"/>`);n+=`<circle cx="${x}" cy="${y}" r="11" fill="${ci==2&&y==120?R:T}" stroke="${W}" stroke-width="3"/>`})});return l+n})()}
+<line x1="260" y1="140" x2="289" y2="150" stroke="${R}" stroke-width="2" stroke-dasharray="4 4"/>
+<rect x="296" y="244" width="152" height="30" rx="8" fill="${W}" stroke="${G}"/><path d="M308 259l6 6 11-12" fill="none" stroke="${T}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="334" y="254" width="96" height="9" rx="4" fill="${G}"/>`),
+data:sv(`${[["M64 84h12l4-8 5 14 4-10 3 4h12",58],["",128],["",198]].map(([p,y],i)=>`<rect x="40" y="${y}" width="96" height="54" rx="10" fill="${W}" stroke="${G}"/>${i==0?`<path d="${p}" transform="translate(0 ${y-58})" fill="none" stroke="${R}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`:i==1?`<circle cx="70" cy="${y+27}" r="12" fill="${L}"/><rect x="66" y="${y+8}" width="8" height="14" fill="${T}"/>`:`<rect x="58" y="${y+12}" width="26" height="32" rx="3" fill="${L}"/><rect x="63" y="${y+20}" width="16" height="3" fill="${T}"/><rect x="63" y="${y+27}" width="16" height="3" fill="${T}"/>`}<rect x="94" y="${y+16}" width="30" height="8" rx="4" fill="${T}"/><rect x="94" y="${y+30}" width="22" height="7" rx="3" fill="${G}"/>`).join("")}
+${[85,155,225].map(y=>`<path d="M136 ${y}C170 ${y} 160 150 186 150" fill="none" stroke="${T2}" stroke-width="2.5" stroke-dasharray="6 5"/>`).join("")}
+<path d="M186 96v108a54 18 0 0 0 108 0V96" fill="${T}"/><ellipse cx="240" cy="96" rx="54" ry="18" fill="${T2}"/>
+${[132,168].map(y=>`<path d="M186 ${y}a54 18 0 0 0 108 0" fill="none" stroke="${L}" stroke-width="2" opacity=".5"/>`).join("")}
+<circle cx="270" cy="${120}" r="4" fill="${R}"/><circle cx="270" cy="156" r="4" fill="${L}"/><circle cx="270" cy="192" r="4" fill="${L}"/>
+<path d="M294 150h26" stroke="${T2}" stroke-width="2.5" stroke-dasharray="6 5"/>
+<rect x="320" y="50" width="122" height="200" rx="12" fill="${W}" stroke="${G}"/><rect x="336" y="66" width="60" height="9" rx="4" fill="${T}"/>
+<polyline points="338,140 358,124 376,132 396,104 416,112 428,92" fill="none" stroke="${R}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="360" cy="200" r="24" fill="none" stroke="${G}" stroke-width="10"/><circle cx="360" cy="200" r="24" fill="none" stroke="${T}" stroke-width="10" stroke-dasharray="100 151" transform="rotate(-90 360 200)"/>
+<rect x="396" y="186" width="34" height="8" rx="4" fill="${T2}"/><rect x="396" y="202" width="26" height="8" rx="4" fill="${G}"/>`),
+dc:sv(`<g fill="${W}" stroke="${G}" stroke-width="2"><path d="M178 92a30 30 0 0 1 8-58 42 42 0 0 1 80-6 34 34 0 0 1 40 30 26 26 0 0 1-4 34z"/></g>
+<path d="M214 62h10l4-8 5 14 4-10 3 4h14" fill="none" stroke="${R}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+${[150,240,330].map(x=>`<path d="M${x} 96v26" stroke="${T2}" stroke-width="2.5" stroke-dasharray="5 5"/>`).join("")}
+${[115,205,295].map((x,k)=>`<rect x="${x}" y="122" width="70" height="152" rx="8" fill="${T}"/><rect x="${x}" y="122" width="70" height="6" rx="3" fill="${T2}"/>${rep(6,i=>`<rect x="${x+8}" y="${136+i*22}" width="54" height="16" rx="3" fill="#0a5056" stroke="#2a8c92"/><rect x="${x+14}" y="${142+i*22}" width="22" height="4" rx="2" fill="#063c40"/><circle cx="${x+48}" cy="${144+i*22}" r="2.6" fill="${(i+k)%3==0?R:L}"/><circle cx="${x+55}" cy="${144+i*22}" r="2.6" fill="${L}"/>`)}`).join("")}
+<rect x="40" y="200" width="56" height="74" rx="8" fill="${W}" stroke="${G}"/><rect x="50" y="212" width="36" height="24" rx="3" fill="${L}"/><rect x="50" y="244" width="36" height="6" rx="3" fill="${G}"/><rect x="50" y="256" width="24" height="6" rx="3" fill="${G}"/>
+<rect x="384" y="200" width="56" height="74" rx="8" fill="${W}" stroke="${G}"/><path d="M398 236l8 8 16-18" fill="none" stroke="${T}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`),
+sec:sv(`${(()=>{const pts=[[96,80],[86,190],[150,250],[384,70],[400,180],[336,250]];return pts.map(([x,y],i)=>`<line x1="${x}" y1="${y}" x2="240" y2="150" stroke="${T2}" stroke-width="2" stroke-dasharray="5 6" opacity=".6"/><circle cx="${x}" cy="${y}" r="${i==4?16:13}" fill="${i==4?R:W}" stroke="${i==4?R:G}" stroke-width="2"/>${i==4?`<path d="M394 174l12 12M406 174l-12 12" stroke="${W}" stroke-width="3" stroke-linecap="round"/>`:`<rect x="${x-6}" y="${y-4}" width="12" height="9" rx="2" fill="${T}"/>`}`).join("")})()}
+<path d="M240 34l96 36v76c0 62-42 102-96 122-54-20-96-60-96-122V70z" fill="${T}"/><path d="M240 54l76 28v62c0 50-33 83-76 100-43-17-76-50-76-100V82z" fill="${T2}"/>
+<rect x="208" y="140" width="64" height="52" rx="8" fill="${W}"/><path d="M220 140v-14a20 20 0 0 1 40 0v14" fill="none" stroke="${W}" stroke-width="9"/><circle cx="240" cy="162" r="7" fill="${T}"/><rect x="237" y="164" width="6" height="14" rx="3" fill="${T}"/>`),
+about:sv(`<rect x="20" y="20" width="440" height="200" rx="12" fill="${W}" opacity=".7"/>
+<rect x="44" y="40" width="130" height="92" rx="6" fill="#d9ecec"/><path d="M44 112l20-22 14 10 20-26 18 18 16-10 22 24v26H44z" fill="${T2}" opacity=".5"/><rect x="104" y="40" width="4" height="92" fill="${W}"/><rect x="44" y="84" width="130" height="4" fill="${W}"/>
+<rect x="320" y="44" width="110" height="64" rx="6" fill="${W}" stroke="${G}"/><polyline points="332,94 352,80 370,86 390,66 418,72" fill="none" stroke="${R}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="332" y="54" width="44" height="7" rx="3" fill="${T}"/>
+<rect x="30" y="206" width="420" height="14" rx="4" fill="#9cc7c7"/><rect x="50" y="220" width="10" height="56" fill="#9cc7c7"/><rect x="420" y="220" width="10" height="56" fill="#9cc7c7"/>
+<rect x="150" y="136" width="96" height="64" rx="6" fill="${T}"/><rect x="156" y="142" width="84" height="46" rx="3" fill="#0b2e32"/><path d="M162 168h14l4-10 6 18 5-12 4 4h30" fill="none" stroke="${R}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="190" y="200" width="16" height="8" fill="${T}"/>
+<rect x="262" y="136" width="96" height="64" rx="6" fill="${T}"/><rect x="268" y="142" width="84" height="46" rx="3" fill="#0b2e32"/>${rep(4,i=>`<rect x="${276}" y="${150+i*9}" width="${[52,36,60,28][i]}" height="4" rx="2" fill="${i%2?L:"#4fb3b8"}"/>`)}<rect x="302" y="200" width="16" height="8" fill="${T}"/>
+<circle cx="106" cy="150" r="18" fill="#8d5a3b"/><path d="M88 146a18 18 0 0 1 36 0c0-14-8-20-18-20s-18 6-18 20z" fill="#1d1d1f"/><path d="M76 206c0-26 13-38 30-38s30 12 30 38z" fill="${R}"/>
+<circle cx="400" cy="152" r="18" fill="#c58c6b"/><path d="M380 150c0-16 9-22 20-22s20 6 20 22c-3-8-10-12-20-12s-17 4-20 12z" fill="#2b2118"/><path d="M370 206c0-26 13-38 30-38s30 12 30 38z" fill="${T2}"/>
+<rect x="232" y="232" width="200" height="8" rx="4" fill="${T}" opacity=".25"/>`)
+};
+$("#art-about").innerHTML=ART.about;
+{
+ const Z=[["Your time",Intl.DateTimeFormat().resolvedOptions().timeZone],["Dubai","Asia/Dubai"],["London","Europe/London"],["Berlin","Europe/Berlin"],["New York","America/New_York"],["Singapore","Asia/Singapore"]];
+ const now=new Date(),day=now.toISOString().slice(0,10);
+ const ist=h=>new Date(`${day}T${String(h).padStart(2,"0")}:00:00+05:30`);
+ const hm=(d,tz)=>new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:tz}).format(d);
+ const mins=(d,tz)=>{const [h,m]=hm(d,tz).split(":").map(Number);return h*60+m};
+ const seen=new Set();
+ $("#zones").innerHTML=Z.filter(([n,tz])=>{try{hm(now,tz)}catch{return false}const k=mins(ist(9),tz);if(seen.has(k)&&n!="Your time")return false;seen.add(k);return true}).map(([n,tz])=>{
+  const a=mins(ist(9),tz),b=a+600,l=a/1440*100,w=600/1440*100;
+  const over=b>1440?`linear-gradient(90deg,var(--teal) ${(b-1440)/1440*100}%,transparent 0)`:"";
+  return `<div class="zone"><span>${n}</span><i style="--l:${l.toFixed(1)}%;--w:${Math.min(w,100-l).toFixed(1)}%;${over?`background:${over},var(--rule)`:""}"></i><time>${hm(ist(9),tz)}–${hm(ist(19),tz)}</time></div>`}).join("");
+}
+const tabs=$("#tabs"),panel=$("#panel");
+tabs.innerHTML=SOL.map((s,i)=>`<button role="tab" id="tab-${s.k}" aria-selected="${i==0}">${s.t}</button>`).join("");
+function show(i){const s=SOL[i];
+ tabs.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-selected",j==i));
+ panel.innerHTML=`<div class="panel"><div><h3 style="font-size:28px">${s.h}</h3><p class="lede" style="margin-top:14px">${s.d}</p><ul>${s.i.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join("")}</ul></div><div><div class="art" role="img" aria-label="Illustration: ${s.t}">${ART[s.k]}</div><div class="spec"><h3>How it is built</h3><dl>${s.s.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join("")}</dl><a class="btn pri" style="margin-top:28px" href="#contact" data-i="${i}">Discuss ${s.t.toLowerCase()}</a></div></div></div>`;}
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show([...tabs.children].indexOf(b))});
+tabs.addEventListener("keydown",e=>{const c=[...tabs.children],i=c.indexOf(document.activeElement);if(i<0)return;let n=e.key=="ArrowRight"?(i+1)%c.length:e.key=="ArrowLeft"?(i-1+c.length)%c.length:-1;if(n>=0){c[n].focus();show(n)}});
+panel.addEventListener("click",e=>{const a=e.target.closest("[data-i]");if(a)$("#i").selectedIndex=[1,2,3,4,5][a.dataset.i]});
+show(0);
+
+$("#arch").innerHTML=[["Experience","Apps and portals","Doctor, patient and admin applications."],["Intelligence","Clinical AI","Checked models with human review."],["Data","Data platform","Standardised, de-identified where needed."],["Integration","Integration hub","HL7, FHIR, DICOM and ABDM connectors."],["Foundation","Cloud and data center","Cloud, hybrid or on-premises, monitored."]].map(a=>`<div><small>${a[0]}</small><h3>${a[1]}</h3><p>${a[2]}</p></div>`).join("");
+$("#steps").innerHTML=[["Discover","A free consultation and a review of your current systems, data and goals."],["Design","A clear plan, architecture and fixed written estimate before work starts."],["Build and deploy","Delivery in short phases, tested with your clinical staff, with careful go-live."],["Support","Monitoring, updates and improvements under a support plan that fits you."]].map(s=>`<div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
+$("#sectors").innerHTML=["Hospitals and nursing homes","Clinics and physician groups","Diagnostic labs","Imaging centers","Health insurers and TPAs","Pharma and life sciences","Health-tech startups"].map(s=>`<span>${s}</span>`).join("");
+$("#faqs").innerHTML=[["Do you work with clients outside India?","Yes. Our office is in Erandwane, Pune, and we work remotely with clients in any country. We schedule meetings in your time zone and build to the data protection rules where you operate, such as HIPAA in the US and GDPR in Europe."],["Can we keep our current HIS or EHR?","Yes. We connect to the systems you already use through HL7, FHIR and APIs rather than replacing them."],["Does patient data leave our environment for AI?","No. AI models run on your servers or private cloud, and your data is not used to train shared models."],["Can we start small?","Yes. Many projects begin with one area, such as a patient app, a dashboard or backups, and grow from there."],["How long does a project take?","It depends on scope. After the free discovery call we give you a written plan with a timeline and estimate before any work starts."],["How do we get started?","Call or WhatsApp us on +91 91721 58105 or +91 70200 12392 from anywhere in the world, or send the form on this page."]].map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("");
+
+// Currency settings: slider range is in "unit" (crore or million); rate = value of one clinician hour.
+const CUR={
+ INR:{sym:"₹",unit:1e7,ul:"Cr",min:.5,max:50,step:.5,def:5,rate:1200,loc:"en-IN"},
+ USD:{sym:"$",unit:1e6,ul:"M",min:.1,max:60,step:.1,def:1.5,rate:60,loc:"en-US"},
+ EUR:{sym:"€",unit:1e6,ul:"M",min:.1,max:60,step:.1,def:1.5,rate:55,loc:"en-IE"},
+ GBP:{sym:"£",unit:1e6,ul:"M",min:.1,max:50,step:.1,def:1.2,rate:50,loc:"en-GB"},
+ AED:{sym:"AED ",unit:1e6,ul:"M",min:.5,max:200,step:.5,def:5,rate:220,loc:"en-AE"}
+};
+function guessCur(){
+ try{const v=localStorage.getItem("akai-cur");if(CUR[v])return v}catch{}
+ const tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||""),lang=(navigator.language||"").toLowerCase();
+ if(/Kolkata|Calcutta/.test(tz))return "INR";
+ if(/Dubai|Muscat|Abu_Dhabi/.test(tz))return "AED";
+ if(tz=="Europe/London"||lang=="en-gb")return "GBP";
+ if(tz.startsWith("Europe/"))return "EUR";
+ if(tz.startsWith("America/"))return "USD";
+ return lang.endsWith("-in")?"INR":"USD";
+}
+let cur=guessCur();
+const fmt=n=>{const c=CUR[cur];
+ if(cur=="INR")return n>=1e7?"₹"+(n/1e7).toFixed(1)+" Cr":"₹"+(n/1e5).toFixed(1)+" L";
+ return c.sym+(n>=1e6?(n/1e6).toFixed(1)+"M":Math.round(n/1e3)+"K")};
+function setCur(k,keep){
+ cur=k;const c=CUR[k],it=$("#it");
+ it.min=c.min;it.max=c.max;it.step=c.step;if(!keep)it.value=c.def;
+ $("#rate").textContent=c.sym+c.rate.toLocaleString(c.loc);
+ $("#cur").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c==k));
+ try{localStorage.setItem("akai-cur",k)}catch{}
+ calc();
+}
+$("#cur").innerHTML=Object.keys(CUR).map(k=>`<button type="button" data-c="${k}" aria-pressed="false">${k}</button>`).join("");
+$("#cur").addEventListener("click",e=>{const b=e.target.closest("button");if(b&&b.dataset.c!=cur)setCur(b.dataset.c)});
+function calc(){
+ const c=CUR[cur],beds=+$("#beds").value,it=+$("#it").value*c.unit,hrs=+$("#docs").value,sc=$("#scope").value;
+ $("#beds-o").textContent=beds.toLocaleString();$("#it-o").textContent=c.sym+$("#it").value+" "+c.ul;$("#docs-o").textContent=hrs+" h";
+ const infra=sc!="ai"?it*(sc=="full"?.22:.12):0;
+ const clin=beds*.3,time=sc!="infra"?clin*hrs*.3*46*c.rate:0;
+ const risk=sc!="ai"?it*.04:0;
+ const rows=[["Infrastructure savings",infra],["Clinician time recovered",time],["Downtime and breach risk reduced",risk]];
+ const tot=rows.reduce((a,r)=>a+r[1],0),mx=Math.max(...rows.map(r=>r[1]),1);
+ $("#total").textContent=fmt(tot);
+ $("#bars").innerHTML=rows.map(r=>`<div>${r[0]}<span style="float:right">${r[1]?fmt(r[1]):"Not in scope"}</span><i style="--w:${(r[1]/mx*100).toFixed(1)}%"></i></div>`).join("");
+}
+["#beds","#it","#docs","#scope"].forEach(s=>$(s).addEventListener("input",calc));setCur(cur);
+
+const menu=$("#menu"),links=$("#links");
+menu.addEventListener("click",()=>{const o=links.classList.toggle("open");menu.setAttribute("aria-expanded",o)});
+const closeMenu=()=>{links.classList.remove("open");menu.setAttribute("aria-expanded",false)};
+links.addEventListener("click",e=>{if(e.target.tagName=="A")closeMenu()});
+document.addEventListener("keydown",e=>{if(e.key=="Escape"&&links.classList.contains("open")){closeMenu();menu.focus()}});
+document.addEventListener("click",e=>{if(links.classList.contains("open")&&!e.target.closest("nav"))closeMenu()});
+
+// Phone: floating "Book a consultation" bar, hidden while the hero buttons or the contact form are on screen.
+const mcta=$("#mcta"),seen=new Set();
+if("IntersectionObserver"in window){
+ const io=new IntersectionObserver(es=>{es.forEach(x=>x.isIntersecting?seen.add(x.target):seen.delete(x.target));mcta.classList.toggle("hide",seen.size>0)});
+ [document.querySelector(".ctas"),$("#contact")].forEach(el=>io.observe(el));
+}
+
+{const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"",M={"Asia/Kolkata":"India","Asia/Calcutta":"India","Asia/Dubai":"United Arab Emirates","Asia/Riyadh":"Saudi Arabia","Asia/Qatar":"Qatar","Asia/Muscat":"Oman","Asia/Kuwait":"Kuwait","Asia/Bahrain":"Bahrain","Europe/London":"United Kingdom","Europe/Berlin":"Germany","Europe/Paris":"France","Europe/Amsterdam":"Netherlands","Europe/Dublin":"Ireland","Asia/Singapore":"Singapore","Asia/Kuala_Lumpur":"Malaysia","Africa/Johannesburg":"South Africa","Africa/Nairobi":"Kenya","Africa/Lagos":"Nigeria","Asia/Dhaka":"Bangladesh","Asia/Kathmandu":"Nepal","Asia/Colombo":"Sri Lanka"};
+ let c=M[tz]||(/^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax)/.test(tz)?"Canada":tz.startsWith("America/")?"United States":tz.startsWith("Australia/")?"Australia":tz=="Pacific/Auckland"?"New Zealand":"");
+ if(c)$("#c").value=c;}
+// Where the site runs without a backend (e.g. GitHub Pages or a preview), hand the enquiry to WhatsApp instead.
+function viaWhatsApp(b,box,offline){
+ const t=["Hello AK AI Software Technologies, I'd like a consultation.","","Name: "+b.name.trim(),"Email: "+b.email.trim(),"Organization: "+b.organization.trim()+" ("+b.orgType+")","Country: "+b.country,"Interest: "+b.interest].concat(b.message.trim()?["","Message: "+b.message.trim()]:[]).join("\n");
+ const p=document.createElement("p"),a=document.createElement("a");
+ p.style.margin="0 0 12px";
+ p.textContent=(offline?"We couldn't reach our server. ":"")+"Your request is ready. Tap below to send it to our team on WhatsApp, or call +91 91721 58105.";
+ a.className="btn wa";a.href="https://wa.me/919172158105?text="+encodeURIComponent(t);a.target="_blank";a.rel="noopener";a.textContent="Send on WhatsApp";
+ box.className="";box.replaceChildren(p,a);
+}
+$("#cf").addEventListener("submit",e=>{
+ e.preventDefault();let ok=true;
+ const chk=(id,test,msg)=>{const v=$("#"+id).value.trim(),bad=!test(v);$("#"+id+"-e").textContent=bad?msg:"";$("#"+id).setAttribute("aria-invalid",bad);if(bad&&ok){$("#"+id).focus();ok=false}};
+ chk("n",v=>v.length>1,"Enter your full name.");
+ chk("e",v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),"Enter a work email like name@hospital.org.");
+ chk("o",v=>v.length>1,"Enter your organization's name.");
+ if(!ok)return;
+ const form=e.target,btn=form.querySelector("button[type=submit]"),box=$("#ok");
+ btn.disabled=true;btn.textContent="Sending…";box.style.display="none";
+ const body={name:$("#n").value,email:$("#e").value,organization:$("#o").value,orgType:$("#t").value,interest:$("#i").value,country:$("#c").value,message:$("#m").value,website:$("#hp").value};
+ fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
+  .then(r=>r.json().catch(()=>({})).then(d=>({r,d})))
+  .then(({r,d})=>{
+   if(r.ok&&d.ok){box.className="";box.textContent=`Thank you, ${body.name.trim()}. Your request was received. Our team will reply to ${body.email.trim()} within one business day.`;const keepC=$("#c").value;form.reset();$("#c").value=keepC;}
+   else if(d.errors){const map={name:"n",email:"e",organization:"o"};for(const k in d.errors){const id=map[k];if(id){$("#"+id+"-e").textContent=d.errors[k];$("#"+id).setAttribute("aria-invalid",true)}}box.className="bad";box.textContent="Please fix the highlighted fields and send again.";}
+   else if(!("ok" in d)&&[404,405,501].includes(r.status))viaWhatsApp(body,box);
+   else{box.className="bad";box.textContent=(d.error||"We couldn't send your request.")+" You can also call +91 91721 58105.";}
+  })
+  .catch(()=>viaWhatsApp(body,box,true))
+  .finally(()=>{box.style.display="block";btn.disabled=false;btn.textContent="Request consultation";});
+});
+}
+</script>
+</body>
+</html>
