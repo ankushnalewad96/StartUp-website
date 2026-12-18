@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b5d63">
 <meta name="format-detection" content="telephone=no">
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
 <title>AK AI Software Technologies | Healthcare Software, AI &amp; Data Center Solutions, Pune</title>
 <meta name="description" content="AK AI Software Technologies: healthcare software, clinical AI, data platforms, cloud and data center solutions for hospitals, clinics, labs and health-tech teams worldwide. Based in Pune, India.">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://nalewad.com/">
 <meta property="og:title" content="AK AI Software Technologies">
 <meta property="og:description" content="Healthcare software, clinical AI, data platforms, cloud and data center solutions. Erandwane, Pune.">
@@ -525,6 +525,15 @@ if("IntersectionObserver"in window){
 {const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"",M={"Asia/Kolkata":"India","Asia/Calcutta":"India","Asia/Dubai":"United Arab Emirates","Asia/Riyadh":"Saudi Arabia","Asia/Qatar":"Qatar","Asia/Muscat":"Oman","Asia/Kuwait":"Kuwait","Asia/Bahrain":"Bahrain","Europe/London":"United Kingdom","Europe/Berlin":"Germany","Europe/Paris":"France","Europe/Amsterdam":"Netherlands","Europe/Dublin":"Ireland","Asia/Singapore":"Singapore","Asia/Kuala_Lumpur":"Malaysia","Africa/Johannesburg":"South Africa","Africa/Nairobi":"Kenya","Africa/Lagos":"Nigeria","Asia/Dhaka":"Bangladesh","Asia/Kathmandu":"Nepal","Asia/Colombo":"Sri Lanka"};
  let c=M[tz]||(/^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax)/.test(tz)?"Canada":tz.startsWith("America/")?"United States":tz.startsWith("Australia/")?"Australia":tz=="Pacific/Auckland"?"New Zealand":"");
  if(c)$("#c").value=c;}
+// Where the site runs without a backend (e.g. GitHub Pages or a preview), hand the enquiry to WhatsApp instead.
+function viaWhatsApp(b,box,offline){
+ const t=["Hello AK AI Software Technologies, I'd like a consultation.","","Name: "+b.name.trim(),"Email: "+b.email.trim(),"Organization: "+b.organization.trim()+" ("+b.orgType+")","Country: "+b.country,"Interest: "+b.interest].concat(b.message.trim()?["","Message: "+b.message.trim()]:[]).join("\n");
+ const p=document.createElement("p"),a=document.createElement("a");
+ p.style.margin="0 0 12px";
+ p.textContent=(offline?"We couldn't reach our server. ":"")+"Your request is ready. Tap below to send it to our team on WhatsApp, or call +91 91721 58105.";
+ a.className="btn wa";a.href="https://wa.me/919172158105?text="+encodeURIComponent(t);a.target="_blank";a.rel="noopener";a.textContent="Send on WhatsApp";
+ box.className="";box.replaceChildren(p,a);
+}
 $("#cf").addEventListener("submit",e=>{
  e.preventDefault();let ok=true;
  const chk=(id,test,msg)=>{const v=$("#"+id).value.trim(),bad=!test(v);$("#"+id+"-e").textContent=bad?msg:"";$("#"+id).setAttribute("aria-invalid",bad);if(bad&&ok){$("#"+id).focus();ok=false}};
@@ -540,10 +549,10 @@ $("#cf").addEventListener("submit",e=>{
   .then(({r,d})=>{
    if(r.ok&&d.ok){box.className="";box.textContent=`Thank you, ${body.name.trim()}. Your request was received. Our team will reply to ${body.email.trim()} within one business day.`;const keepC=$("#c").value;form.reset();$("#c").value=keepC;}
    else if(d.errors){const map={name:"n",email:"e",organization:"o"};for(const k in d.errors){const id=map[k];if(id){$("#"+id+"-e").textContent=d.errors[k];$("#"+id).setAttribute("aria-invalid",true)}}box.className="bad";box.textContent="Please fix the highlighted fields and send again.";}
-   else if(r.status==404&&!("ok" in d)){box.className="bad";box.textContent="This preview isn't connected to the server, so nothing was sent. The form works on the live site.";}
+   else if(!("ok" in d)&&[404,405,501].includes(r.status))viaWhatsApp(body,box);
    else{box.className="bad";box.textContent=(d.error||"We couldn't send your request.")+" You can also call +91 91721 58105.";}
   })
-  .catch(()=>{box.className="bad";box.textContent="We couldn't reach the server. Check your connection and try again, or call +91 91721 58105.";})
+  .catch(()=>viaWhatsApp(body,box,true))
   .finally(()=>{box.style.display="block";btn.disabled=false;btn.textContent="Request consultation";});
 });
 }
